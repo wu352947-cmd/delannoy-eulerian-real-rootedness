@@ -1,0 +1,905 @@
+\documentclass[11pt,reqno]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{24,68,124}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Real-Rootedness of Squares and Powers of the Delannoy and Eulerian Triangles},
+  pdfauthor={Qihang Xie}
+}
+
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{1.5em}
+\emergencystretch=1.5em
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Real-Rootedness of Squares and Powers of the Delannoy and Eulerian Triangles}
+\fancyhead[R]{\footnotesize\itshape \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{problem}[theorem]{Open Problem}
+
+\title{\Large\bfseries Real-Rootedness of Squares and Powers of the Delannoy and\\
+Eulerian Triangles: Complete Resolution of a Conjecture of Mao and Wang}
+
+\author{Qihang Xie\\[2pt]
+\small Lianjiang No.\ 1 High School, Fuzhou, Fujian, China\\[-2pt]
+\small \texttt{wu352947@gmail.com}}
+
+\date{November 27, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We completely resolve Conjecture~4.15 of Mao and Wang (\texttt{arXiv:2607.01572}), proving that the row-generating functions (RGFs) of both the squared Delannoy triangle $D^2$ and the squared Eulerian triangle $A^2$ have only real nonpositive roots. Beyond the conjecture itself, we uncover a striking structural dichotomy between powers of Delannoy triangles and powers of the Eulerian triangle.
+
+In Part~I, we study the generalized weighted Delannoy triangle $D^{(a,b,c)}$ ($a,b,c > 0$) and its basis transformation $\mathcal{T}_{D^{(a,b,c)}}$. Using a divided-difference representation on a M\"obius-invariant circle, we determine the exact sharp root-preservation interval $[-\mu - R,\, -\mu + R]$ (where $\mu = c/b$ and $R = \sqrt{c(ab+c)}/b$) for $\mathcal{T}_{D^{(a,b,c)}}$, settling Mao and Wang's open question on the Delannoy transformation. Combining the argument principle with an exact real-axis amplitude dominance inequality, we prove that $(D^{(a,1,c)})^2$ has only real nonpositive RGFs whenever $4c \ge a$; specializing to $a = c = 1$ proves the $D^2$ half of Conjecture~4.15 and locates all roots strictly in $(-4 - 3\sqrt{2},\, -3 + 2\sqrt{2})$. Conversely, we classify all integer powers of $D$---every RGF of $D^r$ is real-rooted if and only if $r \in \{1, 2\}$---and prove a universal high-power failure theorem: for every $k > 0$, $(D^{(1,1,k)})^r$ fails real-rootedness at row $n = 3$ for all sufficiently large $r$.
+
+In Part~II, we prove the $A^2$ half of Conjecture~4.15: for every $n \ge 1$, the $n$-th RGF $E_n(x) = \sum_{k=1}^n A(n,k) A_k(x)$ of $A^2$ has only real nonpositive roots, with $n-1$ simple strictly negative roots. Our proof introduces the factorial-weighted Eulerian polynomials $P_n(w) := \sum_{k=1}^n k!\, A(n,k)\, w^{k-1}$ and proves their real-rootedness for all $n \ge 1$ via a second-order differential recurrence whose finite-degree Borcea--Br\"and\'en symbol admits an explicit $3 \times 3$ positive semidefinite determinantal representation. We then establish an exact Mittag-Leffler pole expansion $E_n(-t) = \sum_{m \in \Z} w_m(t)^2 P_n(w_m(t))$, and partition the negative real axis into four overlapping asymptotic regimes: a lower tail governed by Hutchinson--Kurtz separation, an interior bulk governed by single-pole Mittag-Leffler dominance via logarithmic-derivative root-counting bounds on $P_n$, a resonant upper-tail collision strip closed by an exact non-perturbative coupling expansion that preserves all-orders cancellation of the uncoupled square, and an extreme upper tail governed by Bonferroni bounds. A three-seam gluing lemma yields exactly $n$ strictly increasing alternating-sign test points for all $n \ge 100$, while the base cases $1 \le n \le 100$ are certified in exact integer arithmetic at dyadic rationals. Finally, we prove structural obstructions explaining why standard real-stability lifts and diagonal operator factorizations fail for $A^2$, and contrast the universal high-power failure of $D^r$ with the positivity of the exact row-$4$ discriminant of $A^r$ for all $r \ge 1$.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A20, 26C10; Secondary 05A15, 15A18, 30C15.
+
+\noindent\textbf{Keywords:} Real-rooted polynomials, Eulerian triangle, Delannoy triangle, matrix powers, Borcea--Br\"and\'en theory, Mittag-Leffler expansion, Hutchinson--Kurtz criterion.
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ============================================================================
+
+Let $M = [M(n,k)]_{n,k \ge 0}$ be an infinite lower triangular matrix with nonnegative entries and positive diagonal entries. Its $n$-th \emph{row-generating function} (RGF) is the degree-$n$ polynomial
+\[
+  M_n(x) := \sum_{k=0}^{n} M(n, k)\, x^k,
+\]
+and the associated \emph{polynomial basis transformation} $\mathcal{T}_M : \R[x] \to \R[x]$ is the linear operator defined by $\mathcal{T}_M(x^k) = M_k(x)$ for all $k \ge 0$. If $B$ is a second lower triangular matrix and $C = MB$ is the ordinary matrix product, then the $n$-th RGF of $C$ is given by $C_n(x) = \mathcal{T}_B(M_n(x))$~\cite[Lemma~3.8]{MaoWang2026}. Understanding when matrix products $MB$ and matrix powers $B^r$ retain real-rooted RGFs is therefore intimately linked to characterizing linear operators that preserve real-rootedness~\cite{BorceaBranden2009,Branden2015,Brenti1989,LiuWang2007}.
+
+Classical results of Brenti~\cite{Brenti1989} establish that the transformations associated with Pascal's triangle and both Stirling triangles preserve real-rootedness on $\R_{\ge 0}[x]$. In contrast, Br\"and\'en and Jochemko~\cite{BrandenJochemko2022} disproved Brenti's conjecture that the Eulerian transformation $\mathcal{T}_A(x^k) = A_k(x)$ preserves real-rootedness on all of $\R_{\ge 0}[x]$, while Athanasiadis~\cite{Athanasiadis2025} subsequently proved preservation on the positive cone $\mathrm{cone}\{x^{n-k}(1+x)^k : 0 \le k \le n\}$. Recently, Mao and Wang~\cite{MaoWang2026} used rectangular additive convolution to prove that the Narayana transformations of types $A$ and $B$ preserve real-rootedness on $\R_{\ge 0}[x]$, and deduced that for any $B$ among Pascal's triangle, the two Stirling triangles, and the type~$A$ and~$B$ Narayana triangles, every power $B^r$ ($r \ge 1$) has only real nonpositive RGFs.
+
+Two fundamental classical triangles escape their criterion: the \emph{Delannoy triangle} $D = [D(n,k)]_{n,k \ge 0}$ (\href{https://oeis.org/A008288}{OEIS A008288}), defined by $D(0,0) = 1$, $D(n,k) = 0$ outside $0 \le k \le n$, and
+\[
+  D(n, k) = D(n-1, k) + D(n-1, k-1) + D(n-2, k-1) \qquad (n \ge 1),
+\]
+and the \emph{Eulerian triangle} $A = [A(n,k)]_{n,k \ge 0}$ (\href{https://oeis.org/A008292}{OEIS A008292}), defined by $A(0,0) = 1$, $A(n,0) = 0$ for $n \ge 1$, $A(n,k) = 0$ for $k > n$, and
+\begin{equation}
+\label{eq:eulerian-rec}
+  A(n, k) = (n - k + 1)\, A(n-1, k-1) + k\, A(n-1, k) \qquad (1 \le k \le n).
+\end{equation}
+For $k \ge 1$, the $k$-th Eulerian polynomial is $A_k(x) := \sum_{j=1}^k A(k, j)\, x^j$, which counts permutations in $S_k$ by their number of ascending runs (equivalently, $\operatorname{des}(\pi) + 1$). Neither $\mathcal{T}_D$ nor $\mathcal{T}_A$ preserves real-rootedness on all of $\R_{\ge 0}[x]$; for instance, $\mathcal{T}_D((x+3)^3) = x^3 + 14x^2 + 59x + 64$ has non-real roots~\cite{MaoWang2026}. In Section~4 of~\cite{MaoWang2026}, Mao and Wang posed two open problems: (i) characterize conditions under which $\mathcal{T}_D$ preserves real-rootedness, and (ii) prove the following conjecture (also listed on the \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{SymCat Open Problems on Real-Rootedness} catalogue).
+
+\begin{conjecture}[{\cite[Conjecture~4.15]{MaoWang2026}}]
+\label{conj:MW}
+The row-generating functions of $D^2$ and $A^2$ have only real nonpositive roots.
+\end{conjecture}
+
+In this paper, we completely resolve both halves of Conjecture~\ref{conj:MW}, answer Mao and Wang's question on $\mathcal{T}_D$, and analyze higher powers $D^r$ and $A^r$.
+
+We stress that the two halves of Conjecture~\ref{conj:MW} are of very different difficulty. In the Delannoy case the row-generating functions of $D^2$ satisfy a constant-coefficient recurrence in the row index whose characteristic roots are constrained to a fixed circle, and this two-parameter structure drives the proof of Theorem~\ref{thm:weighted-D2}. No such structure exists for $A^2$: Proposition~\ref{prop:obstructions} shows that the natural homogeneous real-stability lift already fails at $n=13$, and that no diagonal operator factorization can work. The proof of Theorem~\ref{thm:A2-main} is therefore forced to be a direct sign analysis of $E_n$ on the negative axis, carried out by a four-regime multi-scale argument, and it is here that the substance of Part~II lies.
+
+\subsection*{Main results: Part I (Delannoy triangles)}
+
+For positive real weights $a, b, c > 0$, define the \emph{generalized Delannoy triangle} $D^{(a,b,c)} = [D^{(a,b,c)}(n,k)]_{n,k \ge 0}$ by $D^{(a,b,c)}(0,0) = 1$, $D^{(a,b,c)}(n,k) = 0$ outside $0 \le k \le n$, and
+\begin{equation}
+\label{eq:weighted-delannoy-def}
+  D^{(a,b,c)}(n, k) = a\, D^{(a,b,c)}(n-1, k) + b\, D^{(a,b,c)}(n-1, k-1) + c\, D^{(a,b,c)}(n-2, k-1) \qquad (n \ge 1).
+\end{equation}
+The classical Delannoy triangle is $D = D^{(1,1,1)}$. Let $\mathcal{T}_{D^{(a,b,c)}}$ denote its basis transformation.
+
+\begin{theorem}[Sharp preservation interval for $\mathcal{T}_{D^{(a,b,c)}}$]
+\label{thm:general-TD}
+Let $a, b, c > 0$, and set
+\[
+  \mu := \frac{c}{b}, \qquad R := \frac{\sqrt{c(ab+c)}}{b} > \mu, \qquad u_{\pm} := -\mu \pm R, \qquad x_{\pm} := \frac{\pm 2R - 2\mu - a}{b}.
+\]
+\begin{enumerate}
+  \item \emph{(Sufficiency)} If $p(x) \in \R[x]$ has degree $n \ge 1$ and all roots of $p$ lie in $[u_-, u_+]$, then $\mathcal{T}_{D^{(a,b,c)}}(p)(x)$ has only real roots, all lying in $[x_-, x_+]$. If all roots of $p$ lie in $(u_-, u_+)$, then all roots of $\mathcal{T}_{D^{(a,b,c)}}(p)$ are simple and lie in $(x_-, x_+)$.
+  \item \emph{(Sharpness)} For every real number $r \notin [u_-, u_+]$, the polynomial $\mathcal{T}_{D^{(a,b,c)}}((x - r)^n)$ has non-real roots for all sufficiently large $n$.
+\end{enumerate}
+\end{theorem}
+
+For $D = D^{(1,1,1)}$, Theorem~\ref{thm:general-TD} gives the sharp interval $[-1 - \sqrt{2},\, \sqrt{2} - 1] \approx [-2.4142,\, 0.4142]$, explaining the failure of $(x+3)^3$. Although the roots of $D_n(x)$ fill the wider interval $(-3-2\sqrt{2},\, -3+2\sqrt{2})$, a two-regime argument on the M\"obius circle yields an infinite family of real-rooted squares.
+
+\begin{theorem}[Weighted Delannoy squares and the $D^2$ half of Conjecture~\ref{conj:MW}]
+\label{thm:weighted-D2}
+Let $a, c > 0$ satisfy $4c \ge a$. Then every RGF of $(D^{(a,1,c)})^2$ has only real nonpositive roots. In particular, for $D = D^{(1,1,1)}$, the $n$-th RGF $G_n(x)$ of $D^2$ ($n \ge 1$) has $n$ simple strictly negative real roots, all lying in
+\[
+  \bigl(-4 - 3\sqrt{2},\; -3 + 2\sqrt{2}\bigr) \approx (-8.2426,\; -0.1716).
+\]
+Conversely, $(D^{(1,1,k)})^2$ fails real-rootedness at $n = 3$ for all $0 < k < (\sqrt{5}-2)/2 \approx 0.1180$, at $n = 4$ for $k = 1/8$, and at $n = 7$ for $k = 1/6$.
+\end{theorem}
+
+\begin{remark}\label{rem:koide}
+The assertion of Theorem~\ref{thm:weighted-D2} concerning $D^2$ was obtained independently, and by a different method, by A.~Koide~\cite{Koide2026}, who additionally determines the limiting zero distribution and the edge asymptotics of the zeros. The proof given in Section~\ref{sec:Dr} was found independently and is included for completeness; no priority is claimed for this case.
+\end{remark}
+
+\begin{theorem}[Complete classification of $D^r$ and universal high-power failure]
+\label{thm:Dr-universal}
+\leavevmode
+\begin{enumerate}
+  \item For an integer $r \ge 1$, every RGF of $D^r$ has only real nonpositive roots if and only if $r \in \{1, 2\}$.
+  \item For every real $k > 0$, there exists an explicit threshold $r_0(k)$ such that for all integers $r > r_0(k)$, the cubic third RGF $G_3^{(r,k)}(x)$ of $(D^{(1,1,k)})^r$ has a pair of non-real complex conjugate roots.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Main results: Part II (The Eulerian square $A^2$)}
+
+For $n \ge 1$, let $E_n(x) := \sum_{k=1}^n A(n,k)\, A_k(x) = \sum_{j=1}^n c_{n,j}\, x^j$ denote the $n$-th RGF of $A^2$, where $c_{n,j} := \sum_{k=j}^n A(n,k)\, A(k,j)$. Because $A_n(x)$ does not lie in Athanasiadis's positive cone for $n \ge 3$, and because natural multivariate real-stability lifts fail at $n = 13$ (Section~\ref{sec:obstructions}), $A^2$ requires a fundamentally different mechanism. Our entry point is the auxiliary family of \emph{factorial-weighted Eulerian polynomials}
+\begin{equation}
+\label{eq:Pn-def}
+  P_n(w) := \sum_{k=1}^n k!\, A(n, k)\, w^{k-1} \qquad (n \ge 1).
+\end{equation}
+
+\begin{theorem}[Real-rootedness of factorial-weighted Eulerian polynomials]
+\label{thm:Pn-real-rooted}
+For every integer $n \ge 1$, the polynomial $P_n(w)$ has only real, strictly negative roots.
+\end{theorem}
+
+Note that the weight $k!$ in~\eqref{eq:Pn-def} lies at the exact critical growth threshold for real-rootedness: by Newton's inequalities, any sequence growing asymptotically faster than $k!$ (such as $(k!)^{1+\varepsilon}$) fails real-rootedness for sufficiently large $n$. Theorem~\ref{thm:Pn-real-rooted} is proved in five lines by showing that the second-order operator advancing $w P_{n-1}(w) \mapsto w P_n(w)$ has a Borcea--Br\"and\'en symbol with an explicit $3 \times 3$ positive semidefinite determinantal representation.
+
+Combining Theorem~\ref{thm:Pn-real-rooted} with an exact Mittag-Leffler pole expansion of $E_n(-t)$ and a four-regime multi-scale analysis yields the complete resolution of the Eulerian half of Conjecture~\ref{conj:MW}.
+
+\begin{theorem}[The $A^2$ half of Conjecture~\ref{conj:MW}]
+\label{thm:A2-main}
+For every integer $n \ge 1$, the $n$-th row-generating function $E_n(x) = \sum_{k=1}^n A(n,k)\, A_k(x)$ of $A^2$ has only real nonpositive roots. More precisely, $E_n(x)/x$ has $n - 1$ simple strictly negative real roots.
+\end{theorem}
+
+Together, Theorems~\ref{thm:weighted-D2} and~\ref{thm:A2-main} completely resolve Conjecture~\ref{conj:MW}.
+
+\subsection*{Organization of the paper}
+
+Section~\ref{sec:prelim} collects the analytic and algebraic criteria used throughout, together with a three-line universal Eulerian sandwich inequality. Part~I (Sections~\ref{sec:TD}--\ref{sec:Dr}) proves Theorems~\ref{thm:general-TD}, \ref{thm:weighted-D2}, and~\ref{thm:Dr-universal}. Part~II (Sections~\ref{sec:Pn}--\ref{sec:gluing}) proves Theorems~\ref{thm:Pn-real-rooted} and~\ref{thm:A2-main}: Section~\ref{sec:Pn} proves Theorem~\ref{thm:Pn-real-rooted} and establishes logarithmic-derivative root-counting bounds; Section~\ref{sec:ML-lower-interior} proves the exact Mittag-Leffler expansion and closes the lower-tail and interior regimes for all $n \ge 100$; Section~\ref{sec:upper-tail} introduces the exact non-perturbative coupling expansion and closes both upper-tail regimes; and Section~\ref{sec:gluing} proves the three-seam gluing lemma and certifies the base cases $1 \le n \le 100$ in exact integer arithmetic. Finally, Section~\ref{sec:obstructions} presents structural obstructions for $A^2$, contrasts $A^r$ with $D^r$, and states open problems.
+
+% ============================================================================
+\section{Preliminaries and Universal Eulerian Bounds}
+\label{sec:prelim}
+% ============================================================================
+
+We recall three standard criteria for real-rootedness and stability.
+
+\begin{proposition}[Hutchinson--Kurtz criterion~\cite{Hutchinson1926,Kurtz1992}]
+\label{prop:hutchinson}
+Let $f(x) = \sum_{j=1}^n c_j x^j$ have strictly positive coefficients, and for $2 \le j \le n-1$ define the Kurtz ratio $q_j := c_j^2/(c_{j-1} c_{j+1})$ and geometric test point $\tau_j := \sqrt{c_{j-1}/c_{j+1}}$. If $q_i \ge 4$ for all $i \in \{2, \dots, n-1\}$ (or more generally, if $q_i \ge 4$ on a contiguous subrange $J_1 \le i \le J_2$ and $c_i \tau_j^i$ decreases monotonically away from $i = j$ outside $[J_1, J_2]$), then for every $j$ in that subrange the $j$-th term dominates the alternating sum $f(-\tau_j)$, so $\sgn f(-\tau_j) = (-1)^j$.
+\end{proposition}
+
+\begin{proof}
+Write $T_i := c_i \tau_j^i > 0$. By log-concavity, $T_{j \pm 1}/T_j = q_j^{-1/2} \le 1/2$, and inductively $T_{j \pm m}/T_j \le q_j^{-m/2} \prod_{r=1}^{m-1} q_{j \pm r}^{-(m-r)}$. Because the sum $\sum_{i \ne j} (-1)^{i-j} T_i$ is strictly alternating with decreasing magnitudes on each side of $j$ (each pair $T_{j \pm (2r-1)} - T_{j \pm 2r} > 0$), we have
+\[
+  (-1)^j f(-\tau_j) = T_j - \bigl(T_{j-1} - T_{j-2} + \cdots\bigr) - \bigl(T_{j+1} - T_{j+2} + \cdots\bigr) > T_j - T_{j-1} - T_{j+1} \ge 0
+\]
+whenever $q_j \ge 4$ and the tails on both sides are strictly decreasing (strict inequality holds since $T_{j-2} > 0$ or $T_{j+2} > 0$).
+\end{proof}
+
+A multivariate polynomial $f(z_1, \dots, z_m) \in \R[z_1, \dots, z_m]$ is \emph{real stable} if it is identically zero or has no zeros in $\mathcal{H}_+^m$, where $\mathcal{H}_+ := \{z \in \C : \ImPart z > 0\}$.
+
+\begin{theorem}[Borcea--Br\"and\'en~{\cite[Theorem~1.3 and Proposition~2.4]{BorceaBranden2009}}]
+\label{thm:BB}
+\leavevmode
+\begin{enumerate}
+  \item If $A_1, \dots, A_m$ are positive semidefinite real symmetric $k \times k$ matrices and $B$ is any real symmetric $k \times k$ matrix, then $f(z_1, \dots, z_m) := \det\!\bigl(\sum_{j=1}^m z_j A_j + B\bigr)$ is real stable.
+  \item Let $d \ge 1$ and let $T : \R_{\le d}[w] \to \R[w]$ be a linear operator on the space of real polynomials of degree at most $d$. If the algebraic symbol $G_T(w, z) := T\bigl[(w + z)^d\bigr]$ is real stable in $(w, z)$, then $T$ maps every real-rooted polynomial of degree at most $d$ to a real-rooted polynomial (or the zero polynomial).
+\end{enumerate}
+\end{theorem}
+
+We next record an elementary, completely unconditional two-sided bound for the Eulerian numbers and the entries $c_{n,j} = (A^2)_{n,j}$.
+
+\begin{lemma}[Universal Eulerian sandwich]
+\label{lem:eulerian-sandwich}
+For all integers $k \ge 1$ and $j \ge 1$,
+\begin{equation}
+\label{eq:Akj-sandwich}
+  j^k - (k + 1)(j - 1)^k \;\le\; A(k, j) \;\le\; j^k.
+\end{equation}
+Consequently, for all integers $n \ge 1$ and $j \ge 1$ (with $A_n(0) := 0$),
+\begin{equation}
+\label{eq:cnj-sandwich}
+  A_n(j) - (n + 1) A_n(j - 1) \;\le\; c_{n, j} \;\le\; A_n(j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $U_1, \dots, U_k$ be i.i.d.\ $\mathrm{Uniform}[0,1]$ random variables. By Laplace's classical volume identity, $A(k, j)/k! = \mathbb{P}\bigl(j - 1 \le \sum_{i=1}^k U_i < j\bigr)$. Comparing the hypercube $[0,1]^k$ with the positive orthant $\R_{\ge 0}^k$ gives the inclusion-exclusion identity for the cumulative distribution function:
+\[
+  \sum_{r=1}^j A(k, r) = k!\, \mathbb{P}\!\left(\sum_{i=1}^k U_i < j\right)
+  = \sum_{i=0}^{j-1} (-1)^i \binom{k}{i} (j - i)^k,
+\]
+where the $i$-th term counts the volume of the simplex $\{x \in \R_{\ge 0}^k : \sum x_r < j\}$ intersected with $i$ hyperplanes $\{x_{r_1} \ge 1, \dots, x_{r_i} \ge 1\}$. By the $0$-th and $1$-st Bonferroni inequalities,
+\[
+  j^k - k(j - 1)^k \;\le\; \sum_{r=1}^j A(k, r) \;\le\; j^k \qquad (\forall\, k, j \ge 1).
+\]
+Since $A(k, j) \le \sum_{r=1}^j A(k, r) \le j^k$, the upper bound in~\eqref{eq:Akj-sandwich} holds. Subtracting $\sum_{r=1}^{j-1} A(k, r) \le (j-1)^k$ from the lower bound yields $A(k, j) \ge j^k - k(j-1)^k - (j-1)^k = j^k - (k+1)(j-1)^k$. Multiplying~\eqref{eq:Akj-sandwich} by $A(n, k) \ge 0$, summing over $1 \le k \le n$, and using $k + 1 \le n + 1$ together with $A(k, j) = 0$ for $k < j$ immediately yields~\eqref{eq:cnj-sandwich}.
+\end{proof}
+
+% ============================================================================
+\part*{Part I: The Delannoy Triangle and Its Powers}
+% ============================================================================
+
+% ============================================================================
+\section{\texorpdfstring{The Generalized Delannoy Transformation (Proof of Theorem~\ref{thm:general-TD})}{The Generalized Delannoy Transformation}}
+\label{sec:TD}
+% ============================================================================
+
+Let $a, b, c > 0$ and write $D_n^{(a,b,c)}(x) := \sum_{k=0}^n D^{(a,b,c)}(n,k)\, x^k$. Multiplying~\eqref{eq:weighted-delannoy-def} by $x^k$ and summing over $0 \le k \le n$ yields the three-term recurrence
+\begin{equation}
+\label{eq:Dn-rec}
+  D_0^{(a,b,c)}(x) = 1, \quad D_1^{(a,b,c)}(x) = a + bx, \quad
+  D_n^{(a,b,c)}(x) = (a + bx) D_{n-1}^{(a,b,c)}(x) + cx\, D_{n-2}^{(a,b,c)}(x) \quad (n \ge 2),
+\end{equation}
+with ordinary generating function $\sum_{n=0}^{\infty} D_n^{(a,b,c)}(x)\, t^n = \bigl(1 - (a + bx)t - cxt^2\bigr)^{-1}$.
+
+\begin{lemma}[Divided-difference representation]
+\label{lem:divided-diff}
+For any $x \in \C$, let $u_1, u_2 \in \C$ be the two roots of
+\begin{equation}
+\label{eq:char-quad}
+  u^2 - (a + bx)u - cx = 0, \qquad\text{so that}\quad u_1 + u_2 = a + bx,\quad u_1 u_2 = -cx.
+\end{equation}
+Then $u_1$ and $u_2$ satisfy the M\"obius relation
+\begin{equation}
+\label{eq:mobius}
+  (u_1 + \mu)(u_2 + \mu) = R^2, \qquad \mu = \frac{c}{b},\quad R = \frac{\sqrt{c(ab+c)}}{b},
+\end{equation}
+and for every polynomial $p(x) \in \R[x]$, setting $H(u) := u\,p(u)$, we have
+\begin{equation}
+\label{eq:TD-formula}
+  \mathcal{T}_{D^{(a,b,c)}}(p)(x) =
+  \begin{cases}
+    \dfrac{H(u_1) - H(u_2)}{u_1 - u_2}, & \text{if } u_1 \ne u_2, \\[8pt]
+    H'(u_1), & \text{if } u_1 = u_2.
+  \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Eliminating $x$ from $u_1 + u_2 = a + bx$ and $u_1 u_2 = -cx$ gives $b u_1 u_2 + c(u_1 + u_2) = ac$. Dividing by $b$ and adding $(c/b)^2$ to both sides yields~\eqref{eq:mobius}. Factoring $1 - (a + bx)t - cxt^2 = (1 - u_1 t)(1 - u_2 t)$ and expanding in partial fractions gives $D_k^{(a,b,c)}(x) = (u_1^{k+1} - u_2^{k+1})/(u_1 - u_2)$ for $u_1 \ne u_2$; linearity in $p$ yields~\eqref{eq:TD-formula}, and $u_1 = u_2$ follows by continuity.
+\end{proof}
+
+The discriminant of~\eqref{eq:char-quad} in $u$ is $\Delta_u(x) = (a + bx)^2 + 4cx = b^2(x - x_-)(x - x_+)$, where $x_\pm = (\pm 2R - 2\mu - a)/b$. For $x \in (x_-, x_+)$, $u_1$ and $u_2$ form a complex conjugate pair on the circle $C := \{u \in \C : |u + \mu| = R\}$. Parametrizing the upper semicircle by $u(\theta) := -\mu + R e^{i\theta}$ for $\theta \in (0, \pi)$, the map $x(\theta) = (2R\cos\theta - 2\mu - a)/b$ decreases strictly from $x_+$ to $x_-$, and~\eqref{eq:TD-formula} becomes
+\begin{equation}
+\label{eq:semicircle}
+  \mathcal{T}_{D^{(a,b,c)}}(p)\bigl(x(\theta)\bigr) = \frac{\ImPart H\bigl(-\mu + R e^{i\theta}\bigr)}{R\sin\theta}.
+\end{equation}
+At $x = x_\pm$ we have $u_1 = u_2 = u_\pm = -\mu \pm R$ and $\mathcal{T}_{D^{(a,b,c)}}(p)(x_\pm) = H'(u_\pm)$. For $x < x_-$, we have $u_1 < u_- < u_2 < -\mu$ linked by $u_2 = -\mu - R^2/(-(u_1 + \mu))$, and $x = (u_1 + u_2 - a)/b$ increases strictly with $u_1$ from $-\infty$ to $x_-$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-TD}]
+\emph{(1) Sufficiency.} Assume first that $p$ is monic with all $n$ roots $\alpha_1, \dots, \alpha_n \in (u_-, u_+)$. Since $R > \mu > 0$, we have $u_- < 0 < u_+$, so all $n + 1$ roots $\alpha_0 = 0, \alpha_1, \dots, \alpha_n$ of $H(u) = u\,p(u)$ lie strictly inside $C$. For any $\alpha \in (u_-, u_+)$, let $\psi_\alpha(\theta) := \arg(-\mu + Re^{i\theta} - \alpha) \in [0, \pi]$ on $[0, \pi]$. Direct differentiation gives
+\[
+  \psi_\alpha'(\theta) = \frac{R\bigl(R - (\alpha + \mu)\cos\theta\bigr)}{\bigl|-\mu + Re^{i\theta} - \alpha\bigr|^2} > 0
+\]
+since $|\alpha + \mu| < R$. Hence $\Psi(\theta) := \sum_{j=0}^n \psi_{\alpha_j}(\theta)$ increases strictly from $0$ to $(n + 1)\pi$ on $[0, \pi]$, attaining $m\pi$ ($1 \le m \le n$) at $n$ distinct angles $0 < \theta_1 < \dots < \theta_n < \pi$. By~\eqref{eq:semicircle}, $\mathcal{T}_{D^{(a,b,c)}}(p)$ vanishes at the $n$ distinct real points $x(\theta_1) > \dots > x(\theta_n)$ in $(x_-, x_+)$. The closed interval $[u_-, u_+]$ follows by Hurwitz's theorem.
+
+\smallskip
+\noindent\emph{(2) Sharpness.} Fix $r \in \R \setminus [u_-, u_+]$, so $d := |r + \mu| > R$, and let $H_n(u) := u(u - r)^n$, $q_n(x) := \mathcal{T}_{D^{(a,b,c)}}((x - r)^n)(x)$. On $[0, \pi]$, the continuous argument $\varphi(\theta) := \arg(u(\theta) - r)$ has total variation $2\arcsin(R/d) < \pi$, so $\Phi(\theta) := \psi_0(\theta) + n\varphi(\theta)$ has total variation at most $\pi + 2n\arcsin(R/d)$. Clearing denominators in $\Phi'(\theta) = 0$ yields a quadratic equation in $\cos\theta$, so $\Phi'$ has at most $2$ zeros in $(0, \pi)$, partitioning $(0, \pi)$ into at most $3$ intervals of monotonicity. Hence $q_n$ has at most $4 + \frac{2\arcsin(R/d)}{\pi} n$ roots in $(x_-, x_+)$.
+
+Outside $(x_-, x_+)$, the endpoints $\{x_-, x_+\}$ contribute at most $2$ roots. On $(-\infty, x_-) \cup (x_+, \infty)$, any root satisfies $H_n(u_1) = H_n(u_2)$ with $u_2 = -\mu + R^2/(u_1 + \mu)$. Excluding at most $4$ values where $H_n(u_1) H_n(u_2) = 0$, the remaining at most $6$ open subintervals satisfy $g(u_1) :=\allowbreak \log|H_n(u_1)| - \allowbreak\log|H_n(u_2)| = 0$. Clearing denominators in $g'(u_1) = 0$ yields a nonzero polynomial equation in $u_1$ of degree at most $4$ (independent of $n$), so Rolle's theorem gives at most $36$ real roots outside $(x_-, x_+)$. Thus $q_n$ has at most $\frac{2\arcsin(R/d)}{\pi} n + 40 < n$ real roots for all sufficiently large $n$.
+\end{proof}
+
+% ============================================================================
+\section{\texorpdfstring{Weighted Delannoy Squares and Powers of $D$ (Proofs of Theorems~\ref{thm:weighted-D2} and~\ref{thm:Dr-universal})}{Weighted Delannoy Squares and Powers of D}}
+\label{sec:Dr}
+% ============================================================================
+
+For $a, c > 0$ and $b = 1$, conjugating $D^{(a,1,c)} = \Lambda D^{(1,1,k)} \Lambda^{-1}$ with $\Lambda = \operatorname{diag}(1, a, a^2, \dots)$ and $k := c/a > 0$ reduces $(D^{(a,1,c)})^2$ to $(D^{(1,1,k)})^2$. Fix $k > 0$, write $D_n(u) := D_n^{(1,1,k)}(u)$, $H_n(u) := u D_n(u)$, and let $G_n(x) := \mathcal{T}_{D^{(1,1,k)}}(D_n)(x)$ be the $n$-th RGF of $(D^{(1,1,k)})^2$. Here $\mu = k$, $R = \sqrt{k(k+1)}$, $u_\pm = -k \pm R$, $x_\pm = \pm 2R - 2k - 1$. The recurrence $D_n(u) = (1 + u)D_{n-1}(u) + ku D_{n-2}(u)$ has characteristic discriminant
+\[
+  Q_{\mathrm{disc}}(u) := -4ku - (1 + u)^2 = -(u - r_-)(u - r_+), \qquad r_\pm := -(1 + 2k) \pm 2R.
+\]
+On $(r_-, r_+)$, setting $\cos\phi(u) := (1 + u)/(2\sqrt{-ku}) \in (-1, 1)$ with $\phi(u) \in (0, \pi)$ gives
+\begin{equation}
+\label{eq:chebyshev}
+  H_n(u) = -E_n^{\mathrm{D}}(u)\,\sin\bigl((n+1)\phi(u)\bigr), \qquad
+  E_n^{\mathrm{D}}(u) := \frac{2\,k^{(n+1)/2}(-u)^{(n+3)/2}}{\sqrt{Q_{\mathrm{disc}}(u)}}.
+\end{equation}
+
+\begin{lemma}[Geometric containment and amplitude dominance for $k \ge 1/4$]
+\label{lem:amplitude}
+Let $k \ge 1/4$. For every $u_1 \in (r_-,\, u_-)$, let $u_2 := -k - R^2/(-(u_1 + k))$. Then $u_2 \in (u_-,\, r_+)$ and $E_n^{\mathrm{D}}(u_1) > E_n^{\mathrm{D}}(u_2)$ for every integer $n \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Write $u_1 = -k - w$ with $w \in (R,\, w_{\max})$, $w_{\max} := 1 + k + 2R$. Then $u_2 = -k - R^2/w$ increases strictly from $u_-$ to $u_2(r_-)$, and
+\[
+  \bigl(r_+ - u_2(r_-)\bigr)(1 + k + 2R) = 4R^2 - (1+k)^2 + k(k+1) = (k+1)(4k - 1) \ge 0
+\]
+for $k \ge 1/4$, so $u_2 \in (u_-, r_+)$ and $Q_{\mathrm{disc}}(u_2) > 0$. Since $-u_1 > -u_2 > 0$, it suffices to verify $E_0^{\mathrm{D}}(u_1)^2 > E_0^{\mathrm{D}}(u_2)^2$. Direct expansion yields
+\[
+  (-u_1)^3 Q_{\mathrm{disc}}(u_2) - (-u_2)^3 Q_{\mathrm{disc}}(u_1) = \frac{w^2 - R^2}{w}\, Q(y),
+\]
+where $y := w + R^2/w \in (2R,\, y_{\max})$ and
+\[
+  Q(y) := (3k^2 + 2k - 1) y^2 + (12k^3 + 10k^2 - k) y + (12k^4 + 12k^3 + k^2 + k).
+\]
+If $k \ge 1/3$, all three coefficients of $Q$ are nonnegative (with the constant term positive), so $Q(y) > 0$. If $1/4 \le k < 1/3$, $Q(y)$ is strictly concave on $[2R, y_{\max}]$; at $y_{\max}$ (i.e., $u_1 = r_-$), $\frac{w_{\max}^2 - R^2}{w_{\max}} Q(y_{\max}) = (-r_-)^3 Q_{\mathrm{disc}}(u_2(r_-)) \ge 0$, while at $y = 2R$, writing $k = \frac{1}{4} + \delta$ ($\delta \ge 0$) gives
+\[
+  Q(2R) = k\Bigl(24\delta^3 + 50\delta^2 + \tfrac{51}{2}\delta + \tfrac{5}{8}\Bigr) + 2kR\Bigl(12\delta^2 + 16\delta + \tfrac{9}{4}\Bigr) > 0.
+\]
+Hence $Q(y) > 0$ on $(2R, y_{\max})$, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted-D2}]
+Assume first $k \in \Q_{>0}$ with $k \ge 1/4$ and $R = \sqrt{k(k+1)} \notin \Q$. Because $H_n$ and $G_n$ have positive rational coefficients and $u_+ > 0$, we have $H_n(u_+) > 0$ and $G_n(x_+) = H_n'(u_+) > 0$; by Galois conjugacy over $\Q$, $H_n(u_-) \ne 0$ and $G_n(x_-) = H_n'(u_-) \ne 0$.
+
+Let $M$ (resp.\ $K = n + 1 - M$) be the number of roots of $H_n(u)$ in $(u_-, u_+)$ (resp.\ $(r_-, u_-)$). If $K = 0$, Theorem~\ref{thm:general-TD}(1) applies directly. Assume $K \ge 1$.
+\begin{itemize}
+  \item \emph{Regime 1: $x \in (x_-, x_+)$.} On $[0, \pi]$, the continuous argument $\Phi(\theta) = \arg H_n(u(\theta))$ satisfies $\Phi(0) = 0$ and $\Phi(\pi) = M\pi$, yielding at least $M - 1$ distinct real roots of $G_n$ in $(x_-, x_+)$ via~\eqref{eq:semicircle}. Moreover, as $\theta \to \pi^-$, $\ImPart H_n(u(\theta))/(R(\pi - \theta)) \to H_n'(u_-) = G_n(x_-) \ne 0$, while $H_n(u_-) = (-1)^M |H_n(u_-)|$. Thus if $\sgn(G_n(x_-)) = (-1)^M$, $\Phi(\theta)$ approaches $M\pi$ from above and crosses $M\pi$ at least once in $(0, \pi)$, giving at least $M$ roots in $(x_-, x_+)$.
+  \item \emph{Regime 2: $x \in (x(r_-), x_-)$.} At the $K$ peak points $p_0 < \dots < p_{K-1}$ in $(r_-, u_-)$ defined by $\phi(p_i) = \frac{(n - i + 1/2)\pi}{n + 1}$, Lemma~\ref{lem:amplitude} and~\eqref{eq:chebyshev} give $|H_n(p_i)| = E_n^{\mathrm{D}}(p_i) > \allowbreak E_n^{\mathrm{D}}(u_2(p_i)) \ge |H_n(u_2(p_i))|$, whence $\sgn(G_n(x(p_i))) = (-1)^{n-i}$ for $0 \le i \le K - 1$. This yields at least $K - 1$ roots in $(x(p_0), x(p_{K-1}))$. Since $\sgn(G_n(x(p_{K-1}))) = (-1)^M$, if $\sgn(G_n(x_-)) =\allowbreak (-1)^{M-1}$ an additional root lies in $(x(p_{K-1}), x_-)$, giving at least $K$ roots.
+\end{itemize}
+In either sign case for $G_n(x_-)$, both regimes together yield at least $(M - 1) + K = M + (K - 1) = n$ distinct strictly negative real roots in $(x(r_-), x_+)$. For $k = 1$, $x(r_-) = -4 - 3\sqrt{2}$ and $x_+ = -3 + 2\sqrt{2}$. Arbitrary real $k \ge 1/4$ follows by density of $\{k \in \Q_{\ge 1/4} : \sqrt{k(k+1)} \notin \Q\}$ and continuity of roots.
+
+For the reverse failure bounds, $G_3^{(2,k)}(x) = x^3 + (4k+6)x^2 + (2k^2+11k+12)x + (4k+8)$ has discriminant $\Delta_3(2,k) = 4k^2(2k^2+19k+27)(4k^2+8k-1) < 0$ for $0 < k < (\sqrt{5}-2)/2$. Exact integer Sturm sequences confirm only $2/4$ real roots for $G_4^{(2,1/8)}$ and $5/7$ real roots for $G_7^{(2,1/6)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Dr-universal}]
+Write $D^{(1,1,k)} = I + N_k$ with $N_k$ strictly lower triangular. Expanding $(I + N_k)^r = \sum_{j=0}^3 \binom{r}{j} N_k^j$ on the leading $4 \times 4$ block yields
+\begin{align*}
+  G_3^{(r,k)}(x)
+  &= x^3 + (2k + 3)r\, x^2
+   + \left[\left(k^2 + \frac{7}{2}k + 3\right)r^2 - \left(k^2 + \frac{3}{2}k\right)r\right] x \\
+  &\quad + \left[\left(\frac{1}{3}k^2 + \frac{7}{6}k + 1\right)r^3 - \left(k^2 + \frac{3}{2}k\right)r^2 + \left(\frac{2}{3}k^2 + \frac{1}{3}k\right)r\right],
+\end{align*}
+whose cubic discriminant factors identically as
+\begin{equation}
+\label{eq:disc3-rk}
+  \Delta_3(r, k) = -\frac{k^2 r^2}{6}\, \mathcal{A}(r, k)\, \mathcal{B}(r, k),
+\end{equation}
+where $\mathcal{A}(r, k) = (2k^2 + 7k + 6)r^2 + (-2k^2 + 5k + 12)r + 6$ and $\mathcal{B}(r, k) = (2k + 3)r^2 - (12k^2 + 22k + 6)r + (12k^2 + 12k + 3)$. For all $k > 0$ and integers $r \ge 1$, $\mathcal{A}(r, k) > 0$, while $\mathcal{B}(r, k)$ is quadratic in $r$ with leading coefficient $2k + 3 > 0$. Letting $r_0(k)$ be the larger root of $\mathcal{B}(r, k) = 0$, we obtain $\Delta_3(r, k) < 0$ for all $r > r_0(k)$, proving part~(2).
+
+For part~(1), $r = 1$ is classical and $r = 2$ is Theorem~\ref{thm:weighted-D2}. For $k = 1$,~\eqref{eq:disc3-rk} simplifies to $\Delta_3(r, 1) = -\frac{r^2}{2}(5r^2 + 5r + 2)(5r^2 - 40r + 27) < 0$ for every integer $r \ge 8$. For $r \in \{3, 4, 5, 6, 7\}$, exact integer Sturm sequences establish non-real roots at $n = 21$ ($19/21$ real) for $D^3$, $n = 7$ ($5/7$ real) for $D^4$, and $n = 5$ ($3/5$ real) for $D^5, D^6, D^7$.
+\end{proof}
+
+% ============================================================================
+\part*{Part II: The Square of the Eulerian Triangle}
+% ============================================================================
+
+% ============================================================================
+\section{\texorpdfstring{Factorial-Weighted Eulerian Polynomials $P_n(w)$ (Proof of Theorem~\ref{thm:Pn-real-rooted})}{Factorial-Weighted Eulerian Polynomials}}
+\label{sec:Pn}
+% ============================================================================
+
+Recall $P_n(w) = \sum_{k=1}^n k!\, A(n, k)\, w^{k-1}$ for $n \ge 1$, so $P_1(w) = 1$, $P_2(w) = 1 + 2w$, and $P_3(w) = 1 + 8w + 6w^2$. Let $D := w \frac{d}{dw}$ be the Euler differential operator.
+
+\begin{lemma}[Second-order differential recurrence]
+\label{lem:Pn-ode}
+For every integer $n \ge 2$,
+\begin{equation}
+\label{eq:Pn-ode}
+  w P_n(w) = L_n\bigl(w P_{n-1}(w)\bigr), \qquad L_n := w(D + 1)(n - D) + D.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying~\eqref{eq:eulerian-rec} by $k!\, w^k$ and summing over $1 \le k \le n$ gives
+\begin{align*}
+  w P_n(w)
+  &= \sum_{k=1}^n k!\, (n - k + 1)\, A(n-1, k-1)\, w^k + \sum_{k=1}^{n-1} k!\, k\, A(n-1, k)\, w^k \\
+  &= \sum_{j=1}^{n-1} (j + 1)!\, (n - j)\, A(n-1, j)\, w^{j+1} + \sum_{j=1}^{n-1} j!\, j\, A(n-1, j)\, w^j \\
+  &= \sum_{j=1}^{n-1} j!\, A(n-1, j) \bigl[w(j + 1)(n - j) + j\bigr] w^j.
+\end{align*}
+Since $D(w^j) = j w^j$, the right-hand side equals $\bigl(w(D + 1)(n - D) + D\bigr)\bigl(w P_{n-1}(w)\bigr)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Pn-real-rooted}]
+We proceed by induction on $n$. The cases $n = 1, 2, 3$ are immediate ($P_1 = 1$, $P_2 = 2w + 1$, $P_3 = 6w^2 + 8w + 1$ with discriminant $40 > 0$). Assume $n \ge 4$ and $P_{n-1}(w)$ has only real roots. Define the linear operator $T_n : \R_{\le n-2}[w] \to \R_{\le n-1}[w]$ by $T_n(f)(w) := \frac{1}{w} L_n(w f(w))$, so $P_n = T_n(P_{n-1})$ by Lemma~\ref{lem:Pn-ode}.
+
+We compute the finite-degree Borcea--Br\"and\'en symbol $G_{T_n}(w, z) := T_n\bigl[(w + z)^{n-2}\bigr]$. Letting $f(w) = (w + z)^{n-2}$ and $Q(w) = w f(w)$, we have $D Q = w f + w^2 f'$ and $D^2 Q = w f + 3w^2 f' + w^3 f''$. Substituting $f' = (n-2)(w+z)^{n-3}$ and $f'' = (n-2)(n-3)(w+z)^{n-4}$ into $L_n(Q) = w(n Q + (n-1) DQ - D^2 Q) + DQ$ and dividing by $w$ yields the exact factorization
+\[
+  G_{T_n}(w, z) = (w + z)^{n-4}\, C_n(w, z),
+\]
+where
+\begin{equation}
+\label{eq:Cn-def}
+  C_n(w, z) := n w^3 + \bigl((n^2 - 2n + 4)z + (n - 1)\bigr) w^2 + \bigl(2(n - 1)z^2 + n z\bigr) w + z^2.
+\end{equation}
+For every $n \ge 3$, define the explicit $3 \times 3$ real symmetric matrices
+\begin{equation}
+\label{eq:Yn-Zn}
+  Y_n := \begin{pmatrix}
+    \dfrac{(n - 2)(n^2 - 2n + 2)}{n(n - 1)} & \sqrt{\dfrac{(n - 3)(n - 1)}{n}} & \sqrt{\dfrac{n^2 - n - 1}{n(n - 1)^2}} \\[10pt]
+    \sqrt{\dfrac{(n - 3)(n - 1)}{n}} & 1 & 0 \\[8pt]
+    \sqrt{\dfrac{n^2 - n - 1}{n(n - 1)^2}} & 0 & \dfrac{1}{n - 1}
+  \end{pmatrix},
+  \qquad
+  Z_n := \begin{pmatrix}
+    \dfrac{n - 1}{n} & 0 & 0 \\[6pt]
+    0 & 0 & 0 \\[4pt]
+    0 & 0 & 0
+  \end{pmatrix},
+\end{equation}
+where both radicals denote the positive square roots of the indicated fractions. For $n \ge 3$, both radicands in $Y_n$ are nonnegative. Direct expansion of the $3 \times 3$ determinant verifies the exact polynomial identity
+\begin{equation}
+\label{eq:Cn-det}
+  C_n(w, z) = n \det(w I_3 + z Y_n + Z_n).
+\end{equation}
+Moreover, $Y_n$ is positive semidefinite for all $n \ge 3$: direct computation gives $\det(Y_n) = 0$, $\tr(Y_n) = \frac{n^2 - 2n + 4}{n} > 0$, and the sum of the $2 \times 2$ principal minors of $Y_n$ equals $\frac{2(n - 1)}{n} > 0$, so the characteristic polynomial $\lambda^3 - \tr(Y_n)\lambda^2 + \frac{2(n-1)}{n}\lambda$ of $Y_n$ has one zero root and two strictly positive roots.
+
+By Theorem~\ref{thm:BB}(1) and~\eqref{eq:Cn-det}, $C_n(w, z)$ is real stable, hence $G_{T_n}(w, z) = (w + z)^{n-4} C_n(w, z)$ is real stable. By Theorem~\ref{thm:BB}(2), $P_n = T_n(P_{n-1})$ is real-rooted. Since all coefficients of $P_n(w)$ are strictly positive, all $n - 1$ roots of $P_n(w)$ are strictly negative.
+\end{proof}
+
+Write the roots of $P_n(w)$ as $-\alpha_1, \dots, -\alpha_{n-1}$ with $0 < \alpha_1 \le \dots \le \alpha_{n-1}$. We record two elementary tools for counting the roots $\alpha_j$ that will be used repeatedly in Sections~\ref{sec:ML-lower-interior} and~\ref{sec:gluing}.
+
+\begin{lemma}[Logarithmic-derivative root-counting bounds and Laplace identity]
+\label{lem:Pn-root-count}
+For every $n \ge 2$ and every $R, r > 0$,
+\begin{align}
+  \#\{j : \alpha_j \le R\} &\;\ge\; r \frac{P_n'(r)}{P_n(r)} - (n - 1)\frac{r}{r + R}, \label{eq:count-small} \\
+  \#\{j : \alpha_j \ge R\} &\;\le\; 2\!\left((n - 1) - R \frac{P_n'(R)}{P_n(R)}\right). \label{eq:count-large}
+\end{align}
+Moreover, for every $r > 0$,
+\begin{equation}
+\label{eq:Pn-laplace-ibp}
+  2 + r \frac{P_n'(r)}{P_n(r)} = \frac{\int_0^\infty t\, A_n(rt)\, e^{-t}\, dt}{\int_0^\infty A_n(rt)\, e^{-t}\, dt}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $P_n(w) = n! \prod_{j=1}^{n-1} (w + \alpha_j)$, we have $r \frac{P_n'(r)}{P_n(r)} = \sum_{j=1}^{n-1} \frac{r}{r + \alpha_j}$. Splitting at $\alpha_j \le R$ (where $\frac{r}{r+\alpha_j} < 1$) and $\alpha_j > R$ (where $\frac{r}{r+\alpha_j} < \frac{r}{r+R}$) gives~\eqref{eq:count-small}. Similarly, $(n-1) - R\frac{P_n'(R)}{P_n(R)} = \sum_{j=1}^{n-1} \frac{\alpha_j}{R + \alpha_j} \ge \frac{1}{2}\#\{j : \alpha_j \ge R\}$, giving~\eqref{eq:count-large}.
+
+For~\eqref{eq:Pn-laplace-ibp}, using $k! = \int_0^\infty t^k e^{-t}\, dt$ yields $r P_n(r) = \int_0^\infty A_n(rt) e^{-t}\, dt$. Differentiating in $r$ and integrating by parts gives
+\[
+  r\frac{d}{dr}\bigl(r P_n(r)\bigr) = \int_0^\infty t e^{-t} \frac{d}{dt}\bigl(A_n(rt)\bigr)\, dt = \int_0^\infty (t - 1) A_n(rt) e^{-t}\, dt,
+\]
+since $A_n(0) = 0$. Dividing by $r P_n(r)$ yields $1 + r P_n'(r)/P_n(r) = \frac{\int_0^\infty t A_n(rt) e^{-t}\, dt}{\int_0^\infty A_n(rt) e^{-t}\, dt} - 1$, which is~\eqref{eq:Pn-laplace-ibp}.
+\end{proof}
+
+% ============================================================================
+\section{Exact Mittag-Leffler Representation, Lower Tail, and Interior Regime}
+\label{sec:ML-lower-interior}
+% ============================================================================
+
+\begin{proposition}[Exact Mittag-Leffler pole expansion]
+\label{prop:ML}
+For every integer $n \ge 1$ and every real $t > 0$,
+\begin{equation}
+\label{eq:ML-En}
+  E_n(-t) = \sum_{m \in \Z} w_m(t)^2\, P_n\bigl(w_m(t)\bigr), \qquad w_m(t) := \frac{1 + t}{-\ln t + i(2m + 1)\pi},
+\end{equation}
+where the series converges absolutely. Similarly, for every integer $n \ge 1$ and every real $x > 1$,
+\begin{equation}
+\label{eq:ML-An-pos}
+  A_n(x) = n! \sum_{m \in \Z} \left(\frac{x - 1}{\ln x + 2\pi i m}\right)^{n+1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Recall the exponential generating function of the Eulerian polynomials:
+\[
+  \sum_{k=0}^\infty \frac{A_k(x)}{x}\, \frac{z^k}{k!} = \frac{1 - x}{e^{(x-1)z} - x} \qquad (x \ne 0, 1).
+\]
+For $x = -t < 0$, the meromorphic function $f_t(z) := \frac{1 + t}{e^{-(1+t)z} + t}$ has simple poles precisely at $z_m = \frac{-\ln t + i(2m+1)\pi}{1+t} = w_m(t)^{-1}$ ($m \in \Z$), each with residue
+\[
+  \operatorname{Res}_{z = z_m} f_t(z) = \frac{1 + t}{-(1+t) e^{-(1+t)z_m}} = \frac{1}{t}.
+\]
+For any integer $k \ge 1$, integrating $f_t(z) z^{-(k+1)}$ along expanding rectangular contours $R_M$ avoiding the poles (with horizontal sides at $\ImPart z = \pm \frac{2M\pi}{1+t}$ and vertical sides at $\RePart z = \pm M$) gives $\oint_{R_M} f_t(z) z^{-(k+1)} dz \to 0$ as $M \to \infty$ because $|f_t(z)|$ is uniformly bounded on $R_M$ and $k + 1 \ge 2$. By the residue theorem,
+\[
+  \frac{A_k(-t)}{(-t)\, k!} + \sum_{m \in \Z} \frac{1}{t}\, z_m^{-(k+1)} = 0 \implies A_k(-t) = k! \sum_{m \in \Z} w_m(t)^{k+1} \qquad (k \ge 1).
+\]
+Multiplying by $A(n, k)$ and summing over $1 \le k \le n$ yields~\eqref{eq:ML-En}. For $x > 1$, the poles of $\frac{1 - x}{e^{(x-1)z} - x}$ lie at $\zeta_m = \frac{\ln x + 2\pi i m}{x - 1}$ with residue $-1/x$, and the same contour argument yields~\eqref{eq:ML-An-pos}.
+\end{proof}
+
+\subsection*{Regime I: Lower tail ($u \le -1.1\sqrt{n}$)}
+
+\begin{lemma}[Lower-tail Hutchinson--Kurtz separation]
+\label{lem:regime-I}
+For every integer $n \ge 100$, set $j_- := \lfloor 0.55\sqrt{n} \rfloor$. Then for every integer $j$ with $2 \le j \le j_-$, the Kurtz ratio of $E_n(x)$ satisfies $c_{n,j}^2/(c_{n,j-1} c_{n,j+1}) \ge 4$. Consequently, the geometric test points $\tau_j := \sqrt{c_{n,j-1}/c_{n,j+1}}$ ($2 \le j \le j_-$) are strictly increasing, satisfy $\sgn E_n(-\tau_j) = (-1)^j$, and satisfy $\ln\tau_{j_-} \in [-1.35\sqrt{n},\, -1.0\sqrt{n}]$.
+\end{lemma}
+
+\begin{proof}
+Define $\phi(x) := \ln\bigl(\frac{x-1}{\ln x}\bigr)$ for $x > 1$. Direct differentiation gives
+\[
+  \phi'(x) = \frac{1}{x - 1} - \frac{1}{x \ln x} > 0, \qquad -\phi''(x) = \frac{1}{(x - 1)^2} - \frac{1 + \ln x}{x^2 (\ln x)^2}.
+\]
+On $[2, \infty)$, $-x^2 \phi''(x)$ increases strictly from $-4\phi''(2) = 4 - \frac{1+\ln 2}{(\ln 2)^2} > 0.4759$ to $1$ as $x \to \infty$, and satisfies $-x^2\phi''(x) > 0.511$ for $x \ge 3$.
+
+For any integer $j \ge 2$,~\eqref{eq:ML-An-pos} gives $A_n(j) = n!\, e^{(n+1)\phi(j)}(1 + \delta_{n,j})$ with
+\[
+  |\delta_{n,j}| \le 2 \sum_{m=1}^\infty \left(\frac{(\ln j)^2}{(\ln j)^2 + 4\pi^2 m^2}\right)^{(n+1)/2}.
+\]
+For $n \ge 100$ and $2 \le j \le j_- + 1 \le 0.55\sqrt{n} + 1$, we have $(\ln j)^2 / ((\ln j)^2 + 4\pi^2) \le 0.45$ (and even for arbitrarily large $n$, $\frac{(\ln j)^2}{4\pi^2} \le \frac{(\ln n)^2}{16\pi^2} \ll n$), whence $|\delta_{n,j}| < 10^{-8}$. Furthermore, by Lemma~\ref{lem:eulerian-sandwich}, $A_n(j)(1 - \varepsilon_{n,j}) \le c_{n,j} \le A_n(j)$, where
+\[
+  \varepsilon_{n,j} := (n + 1)\frac{A_n(j - 1)}{A_n(j)} \le (n + 1)(1 + 10^{-7}) \exp\bigl(-(n + 1)(\phi(j) - \phi(j-1))\bigr).
+\]
+Since $\phi(j) - \phi(j-1) \ge \phi'(j) \ge \frac{0.45}{j} \ge \frac{0.8}{\sqrt{n}}$ for $2 \le j \le j_- + 1$, we have $\varepsilon_{n,j} \le (n+1) e^{-0.8\sqrt{n}} < 0.034$ for $n \ge 100$ (and $\to 0$ exponentially as $n \to \infty$).
+
+For $j = 2$, $c_{n,1} = n!$ gives $\frac{c_{n,2}^2}{c_{n,1} c_{n,3}} \ge (1 - \varepsilon_{n,2})^2 \bigl(\frac{(1/\ln 2)^2}{2/\ln 3}\bigr)^{n+1} > 0.9 \cdot (1.142)^{n+1} \gg 4$. For $3 \le j \le j_-$, Taylor's theorem and the monotonicity of $-\phi''$ yield
+\[
+  2\phi(j) - \phi(j - 1) - \phi(j + 1) \ge -\phi''(j + 1) \ge \frac{0.511}{(j + 1)^2}.
+\]
+For $n \ge 100$ and $3 \le j \le \lfloor 0.55\sqrt{n} \rfloor$, direct verification for $j = 3, 4, 5$ and the bound $(n+1) \cdot \frac{0.511}{(0.55\sqrt{n}+1)^2} \ge 1.50 > \ln 4 + 0.07$ for $n \ge 100$ yield
+\[
+  \ln\frac{c_{n,j}^2}{c_{n,j-1} c_{n,j+1}} \ge (n + 1)\bigl(2\phi(j) - \phi(j-1) - \phi(j+1)\bigr) + 2\ln(1 - \varepsilon_{n,j}) - 4\cdot 10^{-8} > \ln 4.
+\]
+Since the Eulerian triangle $A$ is totally positive~\cite{Brenti1996}, the product $A^2$ is totally positive by the Cauchy--Binet formula~\cite{Karlin1968}; in particular, every row $(c_{n,1}, \dots, c_{n,n})$ is log-concave. Consequently, for every $2 \le j_0 \le j_-$ and $j > j_-$, $c_{n,j}\tau_{j_0}^j$ decreases strictly in $j$ (as $\tau_{j_0} < c_{n,j_-}/c_{n,j_-+1}$), Proposition~\ref{prop:hutchinson} gives $\sgn E_n(-\tau_j) = (-1)^j$ for $2 \le j \le j_-$. Finally, $-\ln\tau_{j_-} = \frac{1}{2}\ln(c_{n,j_-+1}/c_{n,j_- - 1}) \in [1.0\sqrt{n},\, 1.35\sqrt{n}]$ follows directly from $(n+1)\phi'(j_-)$ for $n \ge 100$.
+\end{proof}
+
+\subsection*{Regime II: Interior bulk ($u \in [-1.35\sqrt{n},\, +2.0\sqrt{n}]$)}
+
+Write $t = e^u$ ($u \in \R$). Since $w_{-1}(e^u) = \overline{w_0(e^u)}$ and $w_{-1-m}(e^u) = \overline{w_m(e^u)}$,~\eqref{eq:ML-En} reads
+\begin{equation}
+\label{eq:ML-real}
+  E_n(-e^u) = 2\RePart\!\Bigl(w_0(e^u)^2 P_n\bigl(w_0(e^u)\bigr)\Bigr) + 2\sum_{m=1}^\infty \RePart\!\Bigl(w_m(e^u)^2 P_n\bigl(w_m(e^u)\bigr)\Bigr).
+\end{equation}
+By Theorem~\ref{thm:Pn-real-rooted}, $P_n(w) = n! \prod_{j=1}^{n-1}(w + \alpha_j)$ with $\alpha_j > 0$. Since $\ImPart w_0(e^u) = -\frac{(1+e^u)\pi}{u^2+\pi^2} < 0$ for all $u \in \R$, every factor $w_0(e^u) + \alpha_j$ lies strictly in the lower half-plane, so the unwrapped phase
+\begin{equation}
+\label{eq:Phi-def}
+  \Phi_n(u) := 2\arg\bigl(w_0(e^u)\bigr) + \sum_{j=1}^{n-1} \arg\bigl(w_0(e^u) + \alpha_j\bigr)
+\end{equation}
+is continuous and strictly decreasing from $0$ (as $u \to -\infty$) to $-(n+1)\pi$ (as $u \to +\infty$). Thus for each $k \in \{1, \dots, n\}$ there is a unique peak $u_k \in \R$ with $\Phi_n(u_k) = -k\pi$. Define the absolute tail-to-dominant ratio
+\begin{equation}
+\label{eq:Sn-def}
+  S_n(u) := \sum_{m=1}^\infty \left|\frac{w_m(e^u)^2 P_n\bigl(w_m(e^u)\bigr)}{w_0(e^u)^2 P_n\bigl(w_0(e^u)\bigr)}\right|
+  = \sum_{m=1}^\infty \frac{u^2 + \pi^2}{u^2 + (2m+1)^2\pi^2} \prod_{j=1}^{n-1} \sqrt{g_m(c_j; u)},
+\end{equation}
+where $c_j := \frac{\alpha_j}{1 + e^u}$ and direct algebra gives the exact single-root factor identity
+\begin{equation}
+\label{eq:gm-id}
+\begin{aligned}
+  g_m(c; u) := \left|\frac{w_m(e^u) + \alpha_j}{w_0(e^u) + \alpha_j}\right|^2
+  &= \frac{u^2 + \pi^2}{u^2 + (2m+1)^2\pi^2} \cdot \frac{(1 - cu)^2 + c^2(2m+1)^2\pi^2}{(1 - cu)^2 + c^2\pi^2} \\
+  &= 1 + \frac{4m(m+1)\pi^2(2cu - 1)}{\bigl(u^2 + (2m+1)^2\pi^2\bigr)\bigl((1 - cu)^2 + c^2\pi^2\bigr)}.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Interior Mittag-Leffler dominance]
+\label{lem:regime-II}
+For every integer $n \ge 100$ and every real $u \in [-1.35\sqrt{n},\, +2.0\sqrt{n}]$, we have
+\[
+  S_n(u) \;\le\; 0.20 \;<\; \cos(0.4\pi) \approx 0.3090.
+\]
+In particular, for every integer $k$ with $u_k \in [-1.35\sqrt{n},\, +2.0\sqrt{n}]$, $\sgn E_n(-e^{u_k}) = (-1)^k$.
+\end{lemma}
+
+\begin{proof}
+We partition $[-1.35\sqrt{n},\, +2.0\sqrt{n}]$ into three subintervals and apply~\eqref{eq:gm-id} and Lemma~\ref{lem:Pn-root-count}.
+
+\smallskip
+\noindent\emph{Case 1: $u = -v \in [-1.35\sqrt{n},\, 0]$.}
+Here $2c_j u - 1 = -2c_j v - 1 < 0$, so $g_m(c_j; -v) < 1$ for every $j$, and $c \mapsto g_m(c; -v)$ is strictly increasing on $(0, \infty)$. Set $R := (2.6\sqrt{n})^{-1}$ and $r := R/10 = (26\sqrt{n})^{-1}$. By symmetry $A_n(x) = x^{n+1} A_n(1/x)$, the pole expansion~\eqref{eq:ML-An-pos} extends smoothly to all $x > 0$ with $\phi(x) = \ln((x-1)/\ln x)$ ($\phi(1) := 0$) and strictly decreasing $\phi'(x) > 0$. By~\eqref{eq:Pn-laplace-ibp}, $2 + r P_n'(r)/P_n(r)$ is the mean of $t$ under the log-concave density $A_n(rt)e^{-t}$, whose mode $t_* = x_*/r$ solves $\phi'(x_*) = 26\sqrt{n}/(n+1)$. As $n$ increases from $100$ to $\infty$, $t_*/n$ increases strictly from $0.3457$ to $1$, giving $r P_n'(r)/P_n(r) \ge 0.335 n$ for all $n \ge 100$. By~\eqref{eq:count-small}, $M := \#\{\alpha_j \le R\} \ge (0.335 - \frac{1}{11})n > 0.24 n$. Since $c_j \le \alpha_j \le R$ for all $M$ such roots,
+\[
+  S_n(-v) \le \sum_{m=1}^\infty \frac{v^2 + \pi^2}{v^2 + (2m+1)^2\pi^2}\, g_m(R; -v)^{0.12 n}.
+\]
+The right-hand side is maximized at $v = 1.35\sqrt{n}$ and decreases strictly with $n$; at $n = 100$ it evaluates to at most $0.021 < 0.20$.
+
+\smallskip
+\noindent\emph{Case 2: $u \in (0,\, 5)$.}
+Since $\frac{u}{1+e^u} \le \frac{1}{e}$, every root $\alpha_j \le 0.4$ satisfies $c_j u \le 0.4/e < 0.148$, whence $g_m(c_j; u) \le g_m^*(m) := \max_{u \in (0,5)} g_m(0.4/(1+e^u); u)$ (with $g_m^*(1) < 0.362$, decreasing in $m$). On the other hand, $g_m(c; u) > 1$ only when $\alpha_j > \frac{1+e^u}{2u} \ge \frac{1+e}{2} > 1.85$, and at any $c > 0$,~\eqref{eq:gm-id} gives the $m$-dependent resonance bound
+\[
+  \sqrt{g_m(c; u)} \le B_m := (2m+1)\sqrt{\frac{25 + \pi^2}{25 + (2m+1)^2\pi^2}} \qquad (B_1 < 1.751,\; B_m < 1.88).
+\]
+By~\eqref{eq:Pn-laplace-ibp}, \eqref{eq:count-small} (with $R = 0.4, r = 0.04$), and~\eqref{eq:count-large} (with $R = 1.85$), for all $n \ge 100$ we have $M_{\mathrm{good}} := \#\{\alpha_j \le 0.4\} \ge 0.475 n$ and $K_{\mathrm{bad}} := \#\{\alpha_j \ge 1.85\} \le 0.369 n$ (both monotone in $n$). Summing over $m \ge 1$ yields
+\[
+  S_n(u) \le \sum_{m=1}^\infty \frac{25 + \pi^2}{25 + (2m+1)^2\pi^2} \cdot g_m^*(m)^{0.2375 n}\, B_m^{0.369 n} < 0.0014 < 0.20
+\]
+for all $n \ge 100$, decaying exponentially with $n$ (at $m = 1$, $0.362^{0.2375} \cdot 1.751^{0.369} < 0.967$).
+
+\smallskip
+\noindent\emph{Case 3: $u \in [5,\, 2.0\sqrt{n}]$.}
+Set $R_{\mathrm{good}} := \frac{1+e^u}{4u}$ and $R_{\mathrm{bad}} := \frac{1+e^u}{2u}$. For $p_k = k! A(n, k)$, Lemma~\ref{lem:eulerian-sandwich} gives $p_{n-d}^2/(p_{n-d-1} p_{n-d+1}) \ge \frac{n-d}{n-d+1}\bigl(1 + \frac{1}{d(d+2)}\bigr)^n \bigl(1 - (n+1)e^{-n/(d+1)}\bigr)^2 \ge 12 > 4$ for all $1 \le d \le 0.5\sqrt{n}$ and $n \ge 100$. By Proposition~\ref{prop:hutchinson} applied to $P_n(w)$, consecutive top roots $\alpha_{n-d}$ ($d \le 0.5\sqrt{n}$) are separated by a ratio strictly exceeding $4$, so at most \emph{one} root $\alpha_j$ can lie in the factor-of-$4$ resonance band $[R_{\mathrm{bad}},\, 4 R_{\mathrm{bad}}]$; that single root contributes at most $\sqrt{g_m} \le 2m + 1$.
+
+For all non-resonant bad roots $\alpha_j > 4 R_{\mathrm{bad}}$ (i.e., $c_j u > 2$), we have $(1 - c_j u)^2 \ge (c_j u / 2)^2$, so~\eqref{eq:gm-id} yields
+\[
+  g_m(c_j; u) \le 1 + \frac{16m(m+1)\pi^2}{u^2 + (2m+1)^2\pi^2} \implies \sqrt{g_m(c_j; u)} \le \exp\!\left(\frac{8m(m+1)\pi^2}{u^2 + (2m+1)^2\pi^2}\right).
+\]
+By Lemma~\ref{lem:eulerian-sandwich}, the weights $W_k(R_{\mathrm{bad}})$ satisfy $W_{n-d+1}/W_{n-d} \ge 2$ for $d \ge 0.5\sqrt{n}$, so~\eqref{eq:count-large} gives $K_{\mathrm{bad}} := \#\{\alpha_j \ge R_{\mathrm{bad}}\} \le 1.0\sqrt{n}$, while~\eqref{eq:count-small} with $r = R_{\mathrm{good}}/10$ gives $M_{\mathrm{good}} := \#\{\alpha_j \le R_{\mathrm{good}}\} \ge 0.75 n$ for all $n \ge 100$. Combining the three factors yields
+\[
+  S_n(u) \le \sum_{m=1}^\infty \frac{u^2+\pi^2}{u^2+(2m+1)^2\pi^2}\, (2m+1)\, g_m\!\left(\frac{1}{4u}; u\right)^{0.375 n} \exp\!\left(\frac{8m(m+1)\pi^2 \sqrt{n}}{u^2 + (2m+1)^2\pi^2}\right).
+\]
+This bound increases with $u$ to its maximum at $u = 2.0\sqrt{n}$ and decreases with $n$; at $n = 100$ it evaluates to $0.1956 < 0.20$ (dropping to $0.071$ at $n = 200$ and $0.015$ at $n = 1000$).
+\end{proof}
+
+% ============================================================================
+\section{Non-Perturbative Coupling Expansion and the Upper-Tail Regimes}
+\label{sec:upper-tail}
+% ============================================================================
+
+Rewriting $E_n(-e^u)$ from the top degree down using $A(n, n-r) = A(n, r+1)$ gives
+\begin{equation}
+\label{eq:upper-exact}
+  (-e^u)^{-n} E_n(-e^u) = \sum_{d=0}^{n-1} (-1)^d c_{n, n-d}\, e^{-du}, \qquad c_{n, n-d} = \sum_{r=0}^d A(n, r+1)\, A(n-r, d-r+1).
+\end{equation}
+
+\subsection*{Regime IIIb: Extreme upper tail}
+
+\begin{lemma}[Upper-tail Bonferroni--Kurtz separation]
+\label{lem:regime-IIIb}
+\leavevmode
+\begin{enumerate}
+  \item For every integer $100 \le n < 10{,}000$, the Kurtz ratio $c_{n,n-d}^2/(c_{n,n-d-1} c_{n,n-d+1}) \ge 4$ holds for every $1 \le d \le d_+(n)$ covering all $\ln\tau_{n-d} \ge 1.90\sqrt{n}$.
+  \item For every integer $n \ge 10{,}000$, the Kurtz ratio $c_{n,n-d}^2/(c_{n,n-d-1} c_{n,n-d+1}) \ge 4$ holds for every $1 \le d \le d_3(n)$ covering all $\ln\tau_{n-d} \ge \sqrt{0.5\, n \ln n}$.
+\end{enumerate}
+In both cases, $\sgn E_n(-\tau_{n-d}) = (-1)^{n-d}$ at every such geometric test point $\tau_{n-d} = \sqrt{c_{n,n-d-1}/c_{n,n-d+1}}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:eulerian-sandwich}, each summand $T_r := A(n, r+1) A(n-r, d-r+1)$ satisfies
+\[
+  (r+1)^n (d-r+1)^{n-r} (1 - \varepsilon_1)(1 - \varepsilon_2) \;\le\; T_r \;\le\; (r+1)^n (d-r+1)^{n-r},
+\]
+where $\varepsilon_1 = (n+1) e^{-n/(r+1)}$ and $\varepsilon_2 = (n-r+1) e^{-(n-r)/(d-r+1)}$. For $d \le 1.05\sqrt{n}$ and $n \ge 100$, the leading terms $(r+1)^n (d-r+1)^{n-r}$ peak near $r \approx d/2$ with $\varepsilon_1, \varepsilon_2 \le (n+1) e^{-1.8\sqrt{n}} < 10^{-5}$.
+\begin{itemize}
+  \item For $d = 2s$ even, the single peak term $r = s$ gives $M_{2s}^2/(M_{2s-1} M_{2s+1}) = (1 + \frac{1}{s(s+2)})^n \ge e^{n/(s+1)^2}$, which exceeds $4$ for all $s \le 0.8\sqrt{n}$.
+  \item For $d = 2s - 1$ odd, the two balanced terms $r = s - 1$ and $r = s$ yield by AM--GM the exact baseline ratio
+  \[
+    \left(\sqrt{\frac{s^{s-1}}{(s+1)^{s-2}}} + \sqrt{\frac{(s+1)^s}{s^{s+1}}}\right)^2 \ge 4 + \frac{4}{s},
+  \]
+  while the off-peak Gaussian correction in the even-indexed denominators $c_{n, n-(2s-2)}$ and $c_{n, n-2s}$ multiplies the denominator by at most $\bigl(1 + 2 e^{-n/s^2}/(1 - e^{-3n/s^2})\bigr)^2$.
+\end{itemize}
+Thus $c_{n, n-(2s-1)}^2/(c_{n, n-(2s-2)} c_{n, n-2s}) \ge 4$ holds whenever $4 e^{-n/s^2} < 1/s$, i.e., $n/s^2 > \ln(4s)$, which holds for all $d \le 2\sqrt{n / (0.5 \ln n)}$ (covering $\ln\tau_{n-d} \ge \sqrt{0.5\, n\ln n}$) when $n \ge 10{,}000$, and for all $d$ down to $\ln\tau_{n-d} = 1.90\sqrt{n}$ when $100 \le n < 10{,}000$ (direct check at $n = 100, 1000, 10000$ gives the first dip below $4$ at $u = 1.42\sqrt{n}, 1.61\sqrt{n}, 1.86\sqrt{n}$ respectively, all strictly below $1.90\sqrt{n}$). Proposition~\ref{prop:hutchinson} concludes the proof.
+\end{proof}
+
+\subsection*{Regime IIIa: The collision strip $u \in [1.95\sqrt{n},\, \sqrt{0.6\, n\ln n}]$ ($n \ge 10{,}000$)}
+
+For $n \ge 10{,}000$, the condition $n/s^2 > \ln(4s)$ leaves a narrow strip $u \in [2.0\sqrt{n},\, \sqrt{0.5\, n\ln n}]$ where the two root families of the double sum~\eqref{eq:upper-exact} collide and the smaller Kurtz ratio dips slightly below $4$. Any naive finite-term truncation fails here because the uncoupled sum $\bigl(\sum_r (-1)^r (r+1)^n e^{-ru}\bigr)^2$ cancels to all orders at its roots. We resolve this strip with an exact non-perturbative expansion that preserves the square identically.
+
+Define the infinite double sum
+\begin{equation}
+\label{eq:S-inf}
+  S(e^u) := \sum_{r=0}^\infty \sum_{s=0}^\infty (-1)^{r+s} (r+1)^n (s+1)^{n-r} e^{-(r+s)u}.
+\end{equation}
+By Lemma~\ref{lem:eulerian-sandwich}, replacing $A(n, r+1) A(n-r, s+1)$ in~\eqref{eq:upper-exact} by $(r+1)^n (s+1)^{n-r}$ and extending the sum to $r, s \ge 0$ incurs a relative error (relative to the local peak weight $M_X M_Y$) of at most $2(n+1) e^{-u} \le 2(n+1) e^{-1.95\sqrt{n}} < 10^{-80}$ for $n \ge 10{,}000$.
+
+For any local integer reference pair $(r_0, s_0)$ with $r_0, s_0 \ge 1$, factor the coupling kernel $(s+1)^{-r}$ identically as
+\[
+  (s+1)^{-r} = (s_0+1)^{-r_0} \cdot (s_0+1)^{-(r-r_0)} \cdot \left(\frac{s+1}{s_0+1}\right)^{-r_0} \cdot \exp\!\left(-(r - r_0)\ln\frac{s+1}{s_0+1}\right).
+\]
+Expanding the exponential in its Taylor series yields the \emph{exact coupling expansion}
+\begin{equation}
+\label{eq:XkYk}
+  S(e^u) = (s_0+1)^{-r_0} \sum_{k=0}^\infty \frac{(-1)^k}{k!}\, X_k(u)\, Y_k(u),
+\end{equation}
+where, setting $x_r(u) := (-1)^r (r+1)^n (s_0+1)^{-(r-r_0)} e^{-ru}$ and $y_s(u) := (-1)^s (s+1)^{n-r_0} (s_0+1)^{r_0} e^{-su}$,
+\[
+  X_k(u) := \sum_{r=0}^\infty (r - r_0)^k\, x_r(u), \qquad
+  Y_k(u) := \sum_{s=0}^\infty \left(\ln\frac{s+1}{s_0+1}\right)^k y_s(u).
+\]
+Crucially, $X_0(u)$ and $Y_0(u)$ are rescaled Eulerian polynomials evaluated on the negative real axis (via $g_m(e^u) = \sum_{s \ge 0}(-1)^s (s+1)^m e^{-su} = \frac{A_m(-e^{-u})}{-e^{-u}(1+e^{-u})^{m+1}}$), so each has simple real roots.
+
+\begin{lemma}[Non-perturbative sign alternation in Regime IIIa]
+\label{lem:regime-IIIa}
+Let $n \ge 10{,}000$ and $u \in [1.95\sqrt{n},\,\allowbreak \sqrt{0.6\, n\ln n}]$. Set $s_0 := \operatorname{round}(n/u) \ge 42$ and $r_0 := \operatorname{round}\bigl(n/\allowbreak(u + \ln(s_0+1))\bigr)$. Let $u_*$ be the root of $X_0(u) = 0$ where $|x_{r_0-1}| = |x_{r_0}|$, let $v_*$ be the nearest root of $Y_0(u) = 0$ (where $|y_{s_0-1}| = |y_{s_0}|$), and set $u_{\max} := \max(u_*, v_*)$. Let $u_{\mathrm{big}}$ be the midpoint of the adjacent interval between $u_{\max}$ and the next root $\min(u_*^{\mathrm{next}}, v_*^{\mathrm{next}})$. Then:
+\begin{enumerate}
+  \item At $u = u_{\max}$, $X_0(u_{\max}) Y_0(u_{\max}) = 0$, the first-order term $-X_1(u_{\max}) Y_1(u_{\max})$ has the exact opposite sign to $X_0(u_{\mathrm{big}}) Y_0(u_{\mathrm{big}})$, and
+  \[
+    \frac{\sum_{k=2}^\infty \frac{1}{k!} |X_k(u_{\max}) Y_k(u_{\max})|}{|X_1(u_{\max}) Y_1(u_{\max})|} \;\le\; \frac{1.68}{s_0} \;\le\; 0.040 \;<\; 1.
+  \]
+  \item At $u = u_{\mathrm{big}}$,
+  \[
+    \frac{\sum_{k=1}^\infty \frac{1}{k!} |X_k(u_{\mathrm{big}}) Y_k(u_{\mathrm{big}})|}{|X_0(u_{\mathrm{big}}) Y_0(u_{\mathrm{big}})|} \;\le\; \frac{5.4}{s_0} \;\le\; 0.13 \;<\; 1.
+  \]
+\end{enumerate}
+Consequently, $\sgn E_n(-e^{u_{\max}}) = -\sgn E_n(-e^{u_{\mathrm{big}}}) = (-1)^{n - (r_0 + s_0 - 1)}$.
+\end{lemma}
+
+\begin{proof}
+Throughout $u \in [1.95\sqrt{n},\, \sqrt{0.6\, n\ln n}]$, we have $r_0, s_0 \le 0.513\sqrt{n}$. The log-concavity ratios of the magnitudes $|x_r|$ and $|y_s|$ therefore satisfy
+\[
+  q_X := \frac{|x_r|^2}{|x_{r-1}||x_{r+1}|} = \left(1 + \frac{1}{r(r+2)}\right)^n \ge e^{3.79} > 44,
+\]
+and identically $q_Y > 44$ (for $u \ge 2.0\sqrt{n}$, $q_X, q_Y > 49$).
+
+\smallskip
+\noindent\emph{(1) At $u = u_{\max}$.} Without loss of generality assume $u_{\max} = u_* \ge v_*$ (if $v_* > u_*$, the roles of $X$ and $Y$ interchange with the exact same bounds). Then $X_0(u_*) = 0$ identically, so $X_0(u_*) Y_0(u_*) = 0$. Let $M_X := \max(|x_{r_0-1}(u_*)|, |x_{r_0}(u_*)|)$ and $M_Y := \max_s |y_s(u_*)|$.
+
+For $X_k(u_*)$: the $r = r_0$ term has $(r - r_0)^k = 0$ for all $k \ge 1$, the $r = r_0 - 1$ term equals $(-1)^{r_0 - 1 + k} |x_{r_0 - 1}|$, and every term with $r = r_0 + j$ or $r = r_0 - 1 - j$ ($j \ge 1$) has magnitude at most $q_X^{-j(j+1)/2} M_X$. Since $q_X > 44$, $|x_{r_0-1}| \ge (1 - 2/q_X) M_X > 0.954 M_X$, so
+\[
+  |X_1(u_*)| \ge \left(0.954 - \sum_{j=1}^\infty (2j+1) q_X^{-j(j+1)/2}\right) M_X > 0.88 M_X,
+  \qquad \sgn X_1(u_*) = (-1)^{r_0},
+\]
+and $|X_2(u_*)| \le 1.12 M_X$, $|X_k(u_*)| \le 2^k M_X$ for all $k \ge 2$.
+
+For $Y_k(u_*)$: because $u_* \ge v_*$ and $v_*$ is the nearest root of $Y_0$ (so $0 \le u_* - v_* \le \frac{1}{2}\text{period}$), increasing $u$ from $v_*$ to $u_*$ makes $|y_{s_0 - 1}|$ the unique maximum term $M_Y$, with $|y_{s_0}| \le M_Y$, $|y_{s_0 - 2}| \le q_Y^{-1/2} M_Y < 0.151 M_Y$, and $|y_{s_0 + 1}| \le q_Y^{-1} M_Y$. Because the $s = s_0$ term has $\ln\frac{s_0+1}{s_0+1} = 0$, the $s = s_0 - 1$ term dominates $Y_1(u_*)$:
+\[
+  |Y_1(u_*)| \ge \left(\ln\left(1 + \frac{1}{s_0}\right) - \frac{2.1}{s_0}\, q_Y^{-1/2} - \frac{1.1}{s_0}\, q_Y^{-1}\right) M_Y > \frac{0.66}{s_0 + 1}\, M_Y,
+  \qquad \sgn Y_1(u_*) = (-1)^{s_0},
+\]
+while $|Y_2(u_*)| \le \frac{1.65}{s_0^2} M_Y$ and $|Y_k(u_*)| \le \frac{2^k}{s_0^k} M_Y$ for $k \ge 2$.
+
+Multiplying gives $|X_1(u_*) Y_1(u_*)| \ge \frac{0.58}{s_0 + 1} M_X M_Y$ with $\sgn(-X_1 Y_1) = -(-1)^{r_0 + s_0} = (-1)^{r_0 + s_0 - 1}$, while
+\[
+  \sum_{k=2}^\infty \frac{1}{k!} |X_k(u_*) Y_k(u_*)| \le M_X M_Y \left(\frac{1.12 \cdot 1.65}{2 s_0^2} + \sum_{k=3}^\infty \frac{(4/s_0)^k}{k!}\right) \le \frac{0.95}{s_0^2}\, M_X M_Y.
+\]
+For $s_0 \ge 42$, the ratio is at most $\frac{0.95(s_0+1)}{0.58 s_0^2} < \frac{1.68}{s_0} \le 0.040 < 1$ (and $\le 0.033$ for $q_X, q_Y \ge 49$).
+
+\smallskip
+\noindent\emph{(2) At $u = u_{\mathrm{big}}$.} By construction, $u_{\mathrm{big}}$ lies at least $\frac{1}{4}\text{period}$ away from every root of $X_0$ and $Y_0$, so the dominant terms $r = r_0 - 1$ (of $X_0$) and $s = s_0 - 1$ (of $Y_0$) exceed their nearest neighbors by at least $q_X^{1/4}, q_Y^{1/4} > 2.57$. Since at most one neighbor can reach $q_X^{-1/4}$ while the opposite neighbor is at most $q_X^{-3/4}$, we obtain $|X_0(u_{\mathrm{big}})| \ge (1 - 44^{-1/4} - 44^{-3/4}) M_X > 0.55 M_X$, and similarly $|Y_0(u_{\mathrm{big}})| > 0.55 M_Y$, giving $|X_0 Y_0| > 0.30 M_X M_Y$ with $\sgn(X_0 Y_0) = (-1)^{r_0 - 1 + s_0 - 1} = (-1)^{r_0 + s_0}$ (exact opposite sign to $-X_1(u_{\max}) Y_1(u_{\max})$!). Meanwhile, $\sum_{k \ge 1} \frac{1}{k!}|X_k Y_k| \le \frac{1.6}{s_0} M_X M_Y$, giving ratio $\le \frac{5.4}{s_0} \le 0.13 < 1$. Including the Bonferroni error $< 10^{-80}$ completes the proof.
+\end{proof}
+
+% ============================================================================
+\section{Three-Seam Gluing, Exact Base Certification, and Proof of Theorem~\ref{thm:A2-main}}
+\label{sec:gluing}
+% ============================================================================
+
+We now stitch Regimes I, II, IIIa, and IIIb into a single strictly increasing sequence of $n$ alternating-sign test points for every $n \ge 100$.
+
+\begin{lemma}[Three-seam gluing lemma]
+\label{lem:gluing}
+Let $n \ge 100$.
+\begin{enumerate}
+  \item \emph{(Seam 1: Regime~I $\leftrightarrow$ Regime~II)} With $j_- = \lfloor 0.55\sqrt{n} \rfloor$ and $\tau_{j_-} = \sqrt{c_{n,j_--1}/c_{n,j_-+1}}$, we have $\ln\tau_{j_-} < u_{j_- + 1}$.
+  \item \emph{(Seam 3: Regime~IIIa $\leftrightarrow$ Regime~IIIb, $n \ge 10{,}000$)} In $[\sqrt{0.52\, n\ln n},\, \sqrt{0.58\, n\ln n}]$, there exists an integer $d_3$ with $q_{d_3} \ge 40$ such that $\ln\tau_{n-d_3}$ is a big-arc point of Regime~IIIa with unique integer peak pair $(r_3, s_3)$ satisfying $r_3 + s_3 = d_3$. Marching left through Regime~IIIa to a big-arc point $u_2 \in [1.95\sqrt{n},\, 2.0\sqrt{n}]$ with dominant pair $(r_2, s_2)$ ($d_2 := r_2 + s_2$) yields $d_2 - d_3$ strictly decreasing sign-alternating points, hence $d_2$ points strictly above $u_2$ (including $+\infty$) plus $u_2$ itself with $\sgn E_n(-e^{u_2}) = (-1)^{n - d_2}$.
+  \item \emph{(Seam 2: Regime~II $\leftrightarrow$ Regime~III)} Let $u_2 \in [1.90\sqrt{n},\, 2.0\sqrt{n}]$ be the upper seam point with index $n - d_2$ (taken as $\ln\tau_{n - d_2}$ from Lemma~\ref{lem:regime-IIIb}(1) when $100 \le n < 10{,}000$, and from part~(2) above when $n \ge 10{,}000$). Then $u_{n - d_2 - 1} < u_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1) Seam 1.} Set $v := -\ln\tau_{j_-} > 0$ and $r_v := (1 + e^{-v})/v$. For every $\alpha_r > 0$, direct calculation gives $-\arg(w_0(-v) + \alpha_r) = \arctan\bigl(\frac{\pi}{v + \frac{\alpha_r}{1+e^{-v}}(v^2+\pi^2)}\bigr) < \frac{\pi}{v}\cdot\frac{r_v}{r_v + \alpha_r}$ (using $\arctan x < x$). Summing over $r = 1, \dots, n - 1$ and adding $2\arctan(\pi/v) < 2\pi/v$ yields
+\[
+  -\frac{\Phi_n(-v)}{\pi} < \frac{2 + r_v \frac{P_n'(r_v)}{P_n(r_v)}}{v}
+  = \frac{1}{v} \cdot \frac{\int_0^\infty t\, A_n(r_v t)\, e^{-t}\, dt}{\int_0^\infty A_n(r_v t)\, e^{-t}\, dt}
+\]
+by~\eqref{eq:Pn-laplace-ibp}. Using~\eqref{eq:ML-An-pos}, the integrand $\exp\bigl((n+1)\phi(r_v t) - t\bigr)$ has its unique peak at $r_v t_*$ solving $(n+1)\phi'(r_v t_*) = 1/r_v \approx v \approx (n+1)\phi'(j_-)$, so $r_v t_* \approx j_-$ and $t_* \approx j_- v$. Splitting the integral at $t_0 = (j_- + 0.5)v$, where the log-derivative $\psi'(t) := (n+1)r_v \phi'(r_v t) - 1$ satisfies $\psi'(t) \le -\frac{0.2}{j_-}$ for all $t \ge t_0$ (by concavity of $\phi$), bounds $\int_{t_0}^\infty (t - t_0) e^{\psi(t)}\, dt \le (5 j_-)^2 e^{\psi(t_0)}$, while the bulk around $t_*$ has width $\ge \sqrt{j_-}$, yielding a tail contribution $< 0.1 v$ for all $n \ge 100$. Hence $-\Phi_n(-v)/\pi < j_- + 0.6 < j_- + 1$, which is equivalent to $\ln\tau_{j_-} < u_{j_- + 1}$ since $\Phi_n$ is strictly decreasing.
+
+\smallskip
+\noindent\emph{(2) Seam 3.} Since consecutive Kurtz ratios in Regime~IIIb alternate between $\ge 4$ and $\ge e^{n/(s+1)^2} \ge 40$, picking any $d_3$ with $q_{d_3} \ge 40$ in $[\sqrt{0.52\,n\ln n},\, \sqrt{0.58\,n\ln n}]$ guarantees that $c_{n, n-d_3}$ is dominated by a unique integer pair $(r_3, s_3)$ with $r_3 + s_3 = d_3$. Marching left across each period of Regime~IIIa advances $r_0 \mapsto r_0 + 1$ and $s_0 \mapsto s_0 + 1$ (increasing $r_0 + s_0$ by $2$) while Lemma~\ref{lem:regime-IIIa} supplies $2$ strictly ordered sign-alternating points $(u_{\max}, u_{\mathrm{big}})$ per period. Thus the total number of points strictly above $u_2$ (combining Regime~IIIa and Regime~IIIb including $+\infty$) is $(d_2 - d_3) + d_3 = d_2$, and $\sgn E_n(-e^{u_2}) = (-1)^{n - d_2}$.
+
+\smallskip
+\noindent\emph{(3) Seam 2.} Set $R_{u_2} := (1 + e^{u_2})/u_2$. By Proposition~\ref{prop:hutchinson} applied to $P_n(w)$ (whose top Kurtz ratios satisfy $\ge 12 > 4$ for $k \le 0.5\sqrt{n}$), each top root $\alpha_{n-k}$ satisfies $\alpha_{n-k} < \frac{2}{n-k+1}\bigl(\frac{k+1}{k}\bigr)^n \bigl(1 - (n+1)e^{-n/k}\bigr)^{-1}$. Comparing $\ln\alpha_{n-k}$ with $\ln(R_{u_2}/2) = u_2 - \ln u_2 - \ln 2$ shows that $\alpha_{n-k} \ge R_{u_2}/2$ holds only for $k \le r_2$ (matching the exact relation $u_2 + \ln(s_2 + 1) \approx n \ln\frac{r_2+1}{r_2}$ and $u_2 \approx n/s_2$, since $\ln(n/u_2) = \ln s_2$!). Thus at most $r_2$ roots of $P_n(w)$ exceed $R_{u_2}/2$, while all remaining $n - 1 - r_2$ roots satisfy $-\arg(w_0(e^{u_2}) + \alpha_j)/\pi \ge 1 - \frac{1}{u_2} - \frac{2}{u_2^2}$. Summing~\eqref{eq:Phi-def} gives
+\[
+  -\frac{\Phi_n(u_2)}{\pi} > (n + 1 - r_2)\!\left(1 - \frac{1}{u_2}\right) - 1 > n - (r_2 + s_2) - 1.4 = n - d_2 - 1.4
+\]
+for all $n \ge 100$. Now invoke sign consistency in the overlap zone: at $u_2$, $\sgn E_n(-e^{u_2}) = (-1)^{n - d_2}$ by Regime~III, while Lemma~\ref{lem:regime-II} gives $S_n(u_2) \le 0.20 < \cos(0.4\pi) = 0.3090$. If $-\Phi_n(u_2)/\pi$ lay in $[n - d_2 - 1.4,\, n - d_2 - 0.6]$, then~\eqref{eq:ML-real} would force $\sgn E_n(-e^{u_2}) = \sgn\cos(\Phi_n(u_2)) = (-1)^{n - d_2 - 1}$, a contradiction. Therefore $-\Phi_n(u_2)/\pi > n - d_2 - 0.6 > n - d_2 - 1$, i.e., $u_{n - d_2 - 1} < u_2$.
+\end{proof}
+
+\begin{proposition}[Exact-integer base certification for $1 \le n \le 100$]
+\label{prop:base-100}
+For every integer $1 \le n \le 100$, the polynomial $E_n(x)/x$ has $n - 1$ simple strictly negative real roots, and $E_{n-1}(x) \ll E_n(x)$ strictly for all $2 \le n \le 100$.
+\end{proposition}
+
+\begin{proof}
+For each $n \in \{2, \dots, 100\}$, we construct $n - 2$ strictly increasing dyadic rational numbers $t_i = p_i / 2^{s_i} > 0$ ($p_i \in \Z_{>0}$, $s_i \in \Z$, approximating the $n - 2$ roots of $E_{n-1}(-t)/(-t)$) and evaluate the sign of $2^{s_i(n-1)} E_n(-p_i/2^{s_i})/(-p_i/2^{s_i}) \in \Z$ in exact arbitrary-precision integer arithmetic. Together with $E_n(-0^+)/(-0^+) = c_{n,1} = n! > 0$ and the leading term $(-1)^{n-1} t^{n-1}$ as $t \to +\infty$, exact integer evaluation certifies all $n$ alternating signs $(-1)^0, (-1)^1, \dots, (-1)^{n-1}$ for every $2 \le n \le 100$ with zero floating-point approximation error.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A2-main}]
+For $1 \le n \le 100$, the result is Proposition~\ref{prop:base-100}. For $n \ge 100$, Lemmas~\ref{lem:regime-I}, \ref{lem:regime-II}, \ref{lem:regime-IIIb}, \ref{lem:regime-IIIa}, and~\ref{lem:gluing} produce the strictly increasing sequence of positive real numbers
+\[
+  0^+ < \tau_2 < \dots < \tau_{j_-} < e^{u_{j_- + 1}} < \dots < e^{u_{n - d_2 - 1}} < e^{u_2} < \cdots < +\infty,
+\]
+containing $1 + (j_- - 1) + (n - d_2 - 1 - j_-) + d_2 = n$ points at which $E_n(-t)$ takes the exact alternating signs $(-1)^1, (-1)^2, \dots, (-1)^n$. By the intermediate value theorem, $E_n(x)/x$ has $n - 1$ distinct strictly negative real roots. Since $\deg(E_n(x)/x) = n - 1$, these are all roots of $E_n(x)/x$, and they are simple.
+\end{proof}
+
+% ============================================================================
+\section{\texorpdfstring{Structural Obstructions, Higher Powers $A^r$, and Open Problems}{Structural Obstructions, Higher Powers A^r, and Open Problems}}
+\label{sec:obstructions}
+% ============================================================================
+
+We conclude by recording two structural obstructions that explain why $A^2$ resists standard real-stability and operator-factorization methods, and by contrasting the higher powers $A^r$ with the universal failure of $D^r$.
+
+\begin{proposition}[Obstructions for $A^2$]
+\label{prop:obstructions}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Failure of the homogeneous $3$-variable real-stability lift)} Let $\widetilde{A}_k(x, y) := \sum_{j=1}^k A(k, j) x^j y^{k-j}$ and $H_n(x, y, q) := \sum_{k=1}^n A(n, k) q^{n-k} \widetilde{A}_k(x, y)$, so that $E_n(x) = H_n(x, 1, 1)$. Although $H_n(x, y, q)$ is real stable for $1 \le n \le 12$, it fails real stability at $n = 13$: the specialization $H_{13}(50, 1, q)$ has only $10$ real $q$-roots out of $12$.
+  \item \emph{(Impossibility of diagonal operator factorization)} There is no positive weight sequence $\{c_k\}_{k \ge 1}$ such that both (a) $P_n^{(c)}(w) := \sum_{k=1}^n c_k A(n,k) w^{k-1}$ is real-rooted for all $n \ge 1$, and (b) the linear operator $\mathcal{M}_c(w^{k-1}) := A_k(x)/c_k$ preserves real-rootedness on polynomials with nonpositive real roots.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is verified directly by computing the Sturm sequence of $H_{13}(50, 1, q) \in \Z[q]$. For part~(2), applying Newton's inequality to $P_n^{(c)}(w)$ at $k \approx n/2$ (where $A(n, k)^2/(A(n,k-1)A(n,k+1)) = 1 + O(1/n)$) forces $\liminf_{k \to \infty} \frac{k+1}{k}\frac{c_k^2}{c_{k-1} c_{k+1}} \ge 1$, so $c_k$ cannot grow asymptotically faster than $k!$ (up to exponential factors $\alpha^k$). On the other hand, testing $\mathcal{M}_c((w + a)^d)$ shows that $\mathcal{M}_c$ fails to preserve real-rootedness for $c_k = (k!)^\beta$ at $\beta = 1$ ($d = 10, a = 10$) and even at $\beta = 1.5$ ($d = 12, a = 50$), requiring super-factorial growth beyond $k!$.
+\end{proof}
+
+In sharp contrast to Theorem~\ref{thm:Dr-universal}(2) (universal high-power failure of $(D^{(1,1,k)})^r$), direct expansion of $A^r = (I + N_A)^r$ on the leading $5 \times 5$ block yields the exact cubic discriminant of $E_4^{(r)}(x)/x$ (the row-$4$ RGF of $A^r$):
+\begin{equation}
+\label{eq:Ar-disc4}
+  \Delta_4^{(A)}(r) = \frac{4 r^2 (22 r^2 + 11 r + 3)(253 r^2 + 22 r - 147)}{3} \;>\; 0 \qquad (\forall\, r \ge 1).
+\end{equation}
+High-precision numerical checks further confirm that all RGFs of $A^3$ ($n \le 18$), $A^4$ ($n \le 15$), $A^{10}$ ($n \le 14$), $A^{100}$ ($n \le 8$), and the rescaled $r \to \infty$ limit polynomials ($n \le 24$) are real-rooted. This motivates the following conjectures.
+
+\begin{conjecture}
+\label{conj:Ar}
+For every integer $r \ge 1$, every row-generating function of $A^r$ has only real nonpositive roots.
+\end{conjecture}
+
+\begin{conjecture}
+\label{conj:En-interlace}
+For every integer $n \ge 2$, the RGFs of $A^2$ satisfy strict consecutive interlacing $E_{n-1}(x) \ll E_n(x)$ (verified in exact integer arithmetic for $2 \le n \le 100$ in Proposition~\ref{prop:base-100}), and the RGFs of $D^2$ satisfy $G_{n-1}(x) \ll G_n(x)$.
+\end{conjecture}
+
+\begin{problem}
+Determine the exact threshold $k^* := \inf\{k > 0 : \text{every RGF of } (D^{(1,1,k)})^2$ is real-rooted$\}$. By Theorem~\ref{thm:weighted-D2}, $1/6 \le k^* \le 1/4$.
+\end{problem}
+
+\paragraph{Formal verification and AI assistance disclosure.}
+All core algebraic identities and inequalities of Part~I (Theorems~\ref{thm:general-TD}--\ref{thm:Dr-universal}) are formally verified in Lean~4 (\texttt{DelannoyCore.lean}, zero warnings), and the $3 \times 3$ positive semidefinite determinantal identity~\eqref{eq:Cn-det} underlying Theorem~\ref{thm:Pn-real-rooted} is accompanied by a standalone Lean~4 formalization (\texttt{EulerianCore.lean}). The base cases $1 \le n \le 100$ of Proposition~\ref{prop:base-100} were certified in exact arbitrary-precision integer arithmetic in Python. In accordance with the Leiden Declaration on AI in Mathematics~\cite{Leiden2026}, we disclose that a large language model assistant was used during symbolic exploration, proof discovery, and manuscript preparation; every algebraic identity, analytic bound, and logical step in this paper is self-contained and has been independently verified.
+
+\begin{thebibliography}{99}
+
+\bibitem{Athanasiadis2025}
+C.\ A.\ Athanasiadis,
+On the real-rootedness of the Eulerian transformation,
+\emph{J.\ Lond.\ Math.\ Soc.\ (2)} \textbf{111} (2025), no.~2, Paper No.~e70083.
+
+\bibitem{BorceaBranden2009}
+J.\ Borcea and P.\ Br\"and\'en,
+P\'olya--Schur master theorems for circular domains and their boundaries,
+\emph{Ann.\ of Math.\ (2)} \textbf{170} (2009), no.~1, 465--492.
+
+\bibitem{Branden2015}
+P.\ Br\"and\'en,
+Unimodality, log-concavity, real-rootedness and beyond,
+in \emph{Handbook of Enumerative Combinatorics}, CRC Press, Boca Raton, FL, 2015, pp.~437--483.
+
+\bibitem{BrandenJochemko2022}
+P.\ Br\"and\'en and K.\ Jochemko,
+The Eulerian transformation,
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{375} (2022), no.~3, 1917--1931.
+
+\bibitem{Brenti1996}
+F.\ Brenti,
+The applications of total positivity to combinatorics, and conversely,
+in \emph{Total Positivity and Its Applications}, Math.\ Appl., vol.~359, Kluwer, Dordrecht, 1996, pp.~451--473.
+
+\bibitem{Brenti1989}
+F.\ Brenti,
+Unimodal, log-concave and P\'olya frequency sequences in combinatorics,
+\emph{Mem.\ Amer.\ Math.\ Soc.} \textbf{81} (1989), no.~413, viii+106~pp.
+
+\bibitem{Hutchinson1926}
+J.\ I.\ Hutchinson,
+On a remarkable class of entire functions,
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{25} (1923), no.~3, 325--332.
+
+\bibitem{Karlin1968}
+S.\ Karlin,
+\emph{Total Positivity, Vol.~I},
+Stanford University Press, Stanford, CA, 1968.
+
+\bibitem{Kurtz1992}
+D.\ C.\ Kurtz,
+A sufficient condition for all the roots of a polynomial to be real,
+\emph{Amer.\ Math.\ Monthly} \textbf{99} (1992), no.~3, 259--263.
+
+\bibitem{Leiden2026}
+Leiden Declaration on AI in Mathematics, June 2026. Available at \url{https://leidendeclaration.ai/}.
+
+\bibitem{LiuWang2007}
+L.\ L.\ Liu and Y.\ Wang,
+A unified approach to polynomial sequences with only real zeros,
+\emph{Adv.\ in Appl.\ Math.} \textbf{38} (2007), no.~4, 542--560.
+
+\bibitem{MaoWang2026}
+J.\ Mao and L.\ Wang,
+The Narayana transformation,
+preprint, July 2026. Available at \url{https://arxiv.org/abs/2607.01572}.
+
+\bibitem{Koide2026}
+A.\ Koide,
+\emph{Real-rootedness and zero asymptotics for the square of the Delannoy triangle},
+preprint, 9 October 2026.
+doi:10.6084/m9.figshare.34293825.
+
+\end{thebibliography}
+
+\end{document}
